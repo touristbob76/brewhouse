@@ -52,7 +52,7 @@ BeerXML files (from Brewfather, BeerSmith, Brewer's Friend and others) can be im
 
 ## 4. Controller (Pi)
 
-Copy the files in `controller/` over the existing ones on the Pi and restart the service. Then, in the dashboard:
+Copy the changed files to the Pi and restart the service. The changed files are `app.py`, `brew.py`, `controller.py` and the new `library.py`, which go next to the other `.py` files, and `index.html`, which goes in the `static/` folder. Then, in the dashboard:
 
 1. Settings → **Recipe library**: repo `touristbob76/brewhouse`, branch `main`, and the controller token. Then Save & apply.
 2. In the recipe app, open a recipe and click **Send to Brewhouse**.
