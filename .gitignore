@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+controller/config.json
+controller/recipe.json
+controller/logs/
+.DS_Store
