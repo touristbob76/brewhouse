@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brewhouse Recipes</title>
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand">&#127866; Brewhouse</div>
+ <nav id="tabs">
+  <button data-tab="recipes" class="on">Recipes</button>
+  <button data-tab="inventory">Inventory</button>
+  <button data-tab="ingredients">Ingredients</button>
+  <button data-tab="import">Import</button>
+  <button data-tab="setup">Equipment &amp; Water</button>
+  <button data-tab="settings">Settings</button>
+ </nav>
+ <div id="status" class="mut"></div>
+</header>
+<main id="view"></main>
+<datalist id="dl_ferm"></datalist><datalist id="dl_hops"></datalist><datalist id="dl_yeast"></datalist><datalist id="dl_misc"></datalist>
+<div id="toast"></div>
+<script src="calc.js"></script>
+<script src="importers.js"></script>
+<script src="github.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

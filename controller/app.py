@@ -3,7 +3,7 @@ import json, time
 from flask import Flask, jsonify, request, Response, send_from_directory
 from werkzeug.utils import secure_filename
 from controller import Controller
-import brew, brewlog, hardware as hw
+import brew, brewlog, library, hardware as hw
 
 ctl = Controller(sim=os.environ.get("BREW_SIM") == "1")
 app = Flask(__name__, static_folder="static", static_url_path="")
@@ -64,6 +64,17 @@ def probes(): return jsonify(hw.list_probes())
 def get_recipe(): return jsonify(brew.load_recipe())
 @app.post("/api/recipe")
 def set_recipe(): brew.save_recipe(request.json); return "ok"
+@app.get("/api/library")
+def library_list():
+    try: return jsonify(ok=True, **library.list_recipes(ctl.cfg))
+    except Exception as e: return jsonify(ok=False, msg=str(e)), 400
+@app.post("/api/library/load")
+def library_load():
+    if ctl.seq.running: return jsonify(ok=False, msg="Stop the brew day before loading a different recipe"), 400
+    j = request.get_json(silent=True) or {}
+    try: r = library.load_next(ctl.cfg) if j.get("next") else library.load(ctl.cfg, str(j.get("path", "")))
+    except Exception as e: return jsonify(ok=False, msg=str(e)), 400
+    return jsonify(ok=True, name=r.get("name"))
 @app.post("/api/<name>/mode")
 def mode(name):
     j = request.json; ctl.set_mode(name, j["mode"], j.get("setpoint", 0), j.get("manual", 0)); return "ok"

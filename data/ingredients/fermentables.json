@@ -1,0 +1,709 @@
+[
+ {
+  "name": "2-Row Pale",
+  "maker": "Rahr",
+  "type": "Grain",
+  "color_l": 1.8,
+  "ppg": 37.0
+ },
+ {
+  "name": "2-Row Brewers Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 1.8,
+  "ppg": 37.0
+ },
+ {
+  "name": "6-Row",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 1.8,
+  "ppg": 35.0
+ },
+ {
+  "name": "Pilsner",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 1.7,
+  "ppg": 37.0
+ },
+ {
+  "name": "Pilsner",
+  "maker": "Best Malz",
+  "type": "Grain",
+  "color_l": 1.6,
+  "ppg": 37.0
+ },
+ {
+  "name": "Pilsen Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 1.2,
+  "ppg": 37.0
+ },
+ {
+  "name": "Pale Ale Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 3.5,
+  "ppg": 37.0
+ },
+ {
+  "name": "Pale Ale Malt",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 2.8,
+  "ppg": 37.0
+ },
+ {
+  "name": "Maris Otter",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 3.0,
+  "ppg": 38.0
+ },
+ {
+  "name": "Maris Otter",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 3.0,
+  "ppg": 38.0
+ },
+ {
+  "name": "Golden Promise",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 2.5,
+  "ppg": 37.0
+ },
+ {
+  "name": "Vienna",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 3.5,
+  "ppg": 37.0
+ },
+ {
+  "name": "Munich Light (Type I)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 6.0,
+  "ppg": 37.0
+ },
+ {
+  "name": "Munich Dark (Type II)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 9.0,
+  "ppg": 37.0
+ },
+ {
+  "name": "Munich 10L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 10.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Bonlander Munich",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 10.0,
+  "ppg": 36.0
+ },
+ {
+  "name": "Red X",
+  "maker": "Best Malz",
+  "type": "Grain",
+  "color_l": 12.0,
+  "ppg": 36.0
+ },
+ {
+  "name": "Wheat Malt Pale",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 2.0,
+  "ppg": 37.0
+ },
+ {
+  "name": "White Wheat Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 2.5,
+  "ppg": 37.0
+ },
+ {
+  "name": "Red Wheat Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 2.3,
+  "ppg": 37.0
+ },
+ {
+  "name": "Rye Malt",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 3.0,
+  "ppg": 29.0
+ },
+ {
+  "name": "Rye Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 3.7,
+  "ppg": 35.0
+ },
+ {
+  "name": "Oat Malt",
+  "maker": "Thomas Fawcett",
+  "type": "Grain",
+  "color_l": 2.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Golden Naked Oats",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 5.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Flaked Oats",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 1.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Flaked Wheat",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 2.0,
+  "ppg": 36.0
+ },
+ {
+  "name": "Flaked Barley",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 1.7,
+  "ppg": 32.0
+ },
+ {
+  "name": "Flaked Corn (Maize)",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 1.0,
+  "ppg": 39.0
+ },
+ {
+  "name": "Flaked Rice",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 1.0,
+  "ppg": 38.0
+ },
+ {
+  "name": "Flaked Rye",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 2.0,
+  "ppg": 36.0
+ },
+ {
+  "name": "Torrified Wheat",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 1.5,
+  "ppg": 36.0
+ },
+ {
+  "name": "Rice Hulls",
+  "maker": "Generic",
+  "type": "Adjunct",
+  "color_l": 0.0,
+  "ppg": 0.0
+ },
+ {
+  "name": "Carapils / Carafoam",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 1.5,
+  "ppg": 33.0
+ },
+ {
+  "name": "Carafoam",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 2.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Carahell",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 10.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Caramel/Crystal 10L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 10.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Caramel/Crystal 20L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 20.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Caramel/Crystal 30L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 30.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Caramel/Crystal 40L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 40.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Caramel/Crystal 60L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 60.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Caramel/Crystal 80L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 80.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Caramel/Crystal 90L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 90.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Caramel/Crystal 120L",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 120.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Special B",
+  "maker": "Dingemans",
+  "type": "Grain",
+  "color_l": 180.0,
+  "ppg": 30.0
+ },
+ {
+  "name": "CaraMunich I",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 34.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "CaraMunich II",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 46.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "CaraMunich III",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 57.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "CaraAroma",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 130.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "CaraRed",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 20.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "CaraAmber",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 30.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Crystal Light (45L)",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 45.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Crystal Medium (60L)",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 60.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Crystal Dark (120L)",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 120.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Honey Malt",
+  "maker": "Gambrinus",
+  "type": "Grain",
+  "color_l": 25.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Melanoidin",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 27.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Aromatic Malt",
+  "maker": "Dingemans",
+  "type": "Grain",
+  "color_l": 19.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Biscuit Malt",
+  "maker": "Dingemans",
+  "type": "Grain",
+  "color_l": 23.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Victory Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 28.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Amber Malt",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 27.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Brown Malt",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 65.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Special Roast",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 50.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Acidulated Malt",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 1.8,
+  "ppg": 27.0
+ },
+ {
+  "name": "Smoked Malt (Beechwood)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 2.0,
+  "ppg": 37.0
+ },
+ {
+  "name": "Cherrywood Smoked Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 5.0,
+  "ppg": 37.0
+ },
+ {
+  "name": "Peated Malt",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 2.5,
+  "ppg": 34.0
+ },
+ {
+  "name": "Chocolate Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 350.0,
+  "ppg": 28.0
+ },
+ {
+  "name": "Chocolate Malt",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 630.0,
+  "ppg": 28.0
+ },
+ {
+  "name": "Pale Chocolate",
+  "maker": "Crisp",
+  "type": "Grain",
+  "color_l": 225.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Chocolate Rye",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 240.0,
+  "ppg": 30.0
+ },
+ {
+  "name": "Chocolate Wheat",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 400.0,
+  "ppg": 30.0
+ },
+ {
+  "name": "Carafa I",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 337.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Carafa II",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 425.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Carafa III",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 525.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Carafa Special I (Dehusked)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 337.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Carafa Special II (Dehusked)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 425.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Carafa Special III (Dehusked)",
+  "maker": "Weyermann",
+  "type": "Grain",
+  "color_l": 525.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Black Patent Malt",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 500.0,
+  "ppg": 25.0
+ },
+ {
+  "name": "Roasted Barley",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 300.0,
+  "ppg": 25.0
+ },
+ {
+  "name": "Roasted Barley",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 550.0,
+  "ppg": 25.0
+ },
+ {
+  "name": "Midnight Wheat",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 550.0,
+  "ppg": 33.0
+ },
+ {
+  "name": "Blackprinz",
+  "maker": "Briess",
+  "type": "Grain",
+  "color_l": 500.0,
+  "ppg": 34.0
+ },
+ {
+  "name": "Coffee Malt",
+  "maker": "Simpsons",
+  "type": "Grain",
+  "color_l": 150.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Dextrose (Corn Sugar)",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 0.0,
+  "ppg": 46.0
+ },
+ {
+  "name": "Table Sugar (Sucrose)",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 0.0,
+  "ppg": 46.0
+ },
+ {
+  "name": "Candi Sugar Clear",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 0.5,
+  "ppg": 36.0
+ },
+ {
+  "name": "Candi Syrup D-45",
+  "maker": "Candi Syrup Inc",
+  "type": "Sugar",
+  "color_l": 45.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Candi Syrup D-90",
+  "maker": "Candi Syrup Inc",
+  "type": "Sugar",
+  "color_l": 90.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Candi Syrup D-180",
+  "maker": "Candi Syrup Inc",
+  "type": "Sugar",
+  "color_l": 180.0,
+  "ppg": 32.0
+ },
+ {
+  "name": "Brown Sugar",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 40.0,
+  "ppg": 45.0
+ },
+ {
+  "name": "Honey",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 1.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Maple Syrup",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 35.0,
+  "ppg": 30.0
+ },
+ {
+  "name": "Molasses",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 80.0,
+  "ppg": 36.0
+ },
+ {
+  "name": "Lactose",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 0.0,
+  "ppg": 35.0
+ },
+ {
+  "name": "Maltodextrin",
+  "maker": "Generic",
+  "type": "Sugar",
+  "color_l": 0.0,
+  "ppg": 40.0
+ },
+ {
+  "name": "Light DME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 3.5,
+  "ppg": 44.0
+ },
+ {
+  "name": "Pilsen DME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 2.0,
+  "ppg": 44.0
+ },
+ {
+  "name": "Amber DME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 10.0,
+  "ppg": 44.0
+ },
+ {
+  "name": "Dark DME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 30.0,
+  "ppg": 44.0
+ },
+ {
+  "name": "Wheat DME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 3.0,
+  "ppg": 44.0
+ },
+ {
+  "name": "Light LME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 3.5,
+  "ppg": 36.0
+ },
+ {
+  "name": "Pilsen LME",
+  "maker": "Briess",
+  "type": "Extract",
+  "color_l": 2.0,
+  "ppg": 36.0
+ }
+]

@@ -1,0 +1,319 @@
+{
+ "id": "sample-west-coast-ipa",
+ "name": "Sample West Coast IPA",
+ "style": "American IPA",
+ "author": "Brewhouse",
+ "notes": "Example recipe showing every kind of addition. Delete it whenever you like.",
+ "batch_gal": 5.25,
+ "boil_min": 60,
+ "efficiency": 56,
+ "fermentables": [
+  {
+   "name": "2-Row Pale",
+   "maker": "Rahr",
+   "type": "Grain",
+   "lb": 13,
+   "color_l": 1.8,
+   "ppg": 37
+  },
+  {
+   "name": "Caramel/Crystal 20L",
+   "maker": "Briess",
+   "type": "Grain",
+   "lb": 0.5,
+   "color_l": 20,
+   "ppg": 35
+  },
+  {
+   "name": "Carapils / Carafoam",
+   "maker": "Briess",
+   "type": "Grain",
+   "lb": 0.5,
+   "color_l": 1.5,
+   "ppg": 33
+  }
+ ],
+ "hops": [
+  {
+   "name": "Magnum",
+   "alpha": 14,
+   "oz": 0.75,
+   "use": "Boil",
+   "min": 60
+  },
+  {
+   "name": "Centennial",
+   "alpha": 10,
+   "oz": 1,
+   "use": "Boil",
+   "min": 10
+  },
+  {
+   "name": "Citra",
+   "alpha": 12,
+   "oz": 2,
+   "use": "Whirlpool",
+   "min": 20,
+   "temp_f": 180
+  },
+  {
+   "name": "Simcoe",
+   "alpha": 13,
+   "oz": 1,
+   "use": "Whirlpool",
+   "min": 20,
+   "temp_f": 180
+  },
+  {
+   "name": "Citra",
+   "alpha": 12,
+   "oz": 2,
+   "use": "Dry Hop",
+   "day": 3
+  },
+  {
+   "name": "Mosaic",
+   "alpha": 12.5,
+   "oz": 1,
+   "use": "Dry Hop",
+   "day": 3
+  }
+ ],
+ "misc": [
+  {
+   "name": "Whirlfloc Tablet",
+   "amount": 1,
+   "unit": "each",
+   "use": "Boil",
+   "min": 10
+  },
+  {
+   "name": "Yeast Nutrient",
+   "amount": 0.5,
+   "unit": "tsp",
+   "use": "Boil",
+   "min": 10
+  }
+ ],
+ "yeast": [
+  {
+   "name": "SafAle US-05",
+   "lab": "Fermentis",
+   "code": "US-05",
+   "attenuation": 81
+  }
+ ],
+ "mash": {
+  "steps": [
+   {
+    "name": "Saccharification",
+    "temp_f": 150,
+    "min": 60
+   }
+  ],
+  "mashout": true,
+  "mashout_temp_f": 168,
+  "mashout_min": 10,
+  "sparge_temp_f": 168,
+  "ratio_qt_lb": 1.5,
+  "grain_temp_f": 68
+ },
+ "whirlpool": {
+  "min": 20,
+  "temp_f": 180
+ },
+ "water": {
+  "target": "Hoppy / West Coast IPA",
+  "target_ph": 5.35,
+  "salts_g_per_gal": {
+   "gypsum": 1.43,
+   "cacl2": 0.28,
+   "epsom": 0.37,
+   "nacl": 0.07
+  },
+  "salt_sparge": true
+ },
+ "ferment": {
+  "temp_f": 66,
+  "tilt": ""
+ },
+ "updated": "2026-12-07T21:42:15.398Z",
+ "computed": {
+  "volumes": {
+   "grain_lb": 14,
+   "batch_gal": 5.25,
+   "cooled_gal": 5.25,
+   "post_boil_gal": 5.47,
+   "pre_boil_gal": 6.72,
+   "absorption_gal": 1.68,
+   "total_water_gal": 9.6,
+   "strike_gal": 5.95,
+   "sparge_gal": 3.65,
+   "mash_volume_gal": 7.07,
+   "fits_tun": true
+  },
+  "og": 1.055,
+  "fg": 1.01,
+  "pre_boil_sg": 1.043,
+  "abv": 5.8,
+  "attenuation": 81,
+  "ibu": 64.5,
+  "ibu_per_hop": [
+   33.5,
+   11.6,
+   12.6,
+   6.8,
+   0,
+   0
+  ],
+  "srm": 5.4,
+  "strike_temp_f": 161.3,
+  "water": {
+   "source": {
+    "name": "Reverse osmosis",
+    "ca": 1,
+    "mg": 0,
+    "na": 2,
+    "so4": 1,
+    "cl": 2,
+    "hco3": 3
+   },
+   "strike": {
+    "gal": 5.95,
+    "salts_g": {
+     "gypsum": 8.5,
+     "cacl2": 1.7,
+     "epsom": 2.2,
+     "nacl": 0.4
+    },
+    "lactic_ml": 4.3
+   },
+   "sparge": {
+    "gal": 3.65,
+    "salts_g": {
+     "gypsum": 5.2,
+     "cacl2": 1,
+     "epsom": 1.4,
+     "nacl": 0.3
+    },
+    "lactic_ml": 0
+   },
+   "mash_ions": {
+    "ca": 109,
+    "mg": 10,
+    "na": 9,
+    "so4": 250,
+    "cl": 49,
+    "hco3": 3
+   },
+   "kettle_ions": {
+    "ca": 109,
+    "mg": 10,
+    "na": 10,
+    "so4": 250,
+    "cl": 50,
+    "hco3": 3
+   },
+   "so4_cl": 5,
+   "ph_no_acid": 5.55,
+   "ph_est": 5.35,
+   "target_ph": 5.35,
+   "ra_ppm": -81
+  },
+  "controller": {
+   "name": "Sample West Coast IPA",
+   "tilt": "",
+   "heat_enabled": true,
+   "hlt_temp": 65.56,
+   "strike_temp": 71.83,
+   "mash": [
+    {
+     "name": "Saccharification",
+     "temp": 65.56,
+     "min": 60
+    }
+   ],
+   "mashout": true,
+   "mashout_temp": 75.56,
+   "mashout_min": 10,
+   "boil_min": 60,
+   "boil_power": 70,
+   "hops": [
+    {
+     "name": "0.75 oz Magnum (14% AA)",
+     "min": 60,
+     "kind": "hop",
+     "oz": 0.75,
+     "alpha": 14
+    },
+    {
+     "name": "1 oz Centennial (10% AA)",
+     "min": 10,
+     "kind": "hop",
+     "oz": 1,
+     "alpha": 10
+    },
+    {
+     "name": "1 each Whirlfloc Tablet",
+     "min": 10,
+     "kind": "misc"
+    },
+    {
+     "name": "0.5 tsp Yeast Nutrient",
+     "min": 10,
+     "kind": "misc"
+    }
+   ],
+   "whirlpool_min": 20,
+   "whirlpool_temp": 82.22,
+   "whirlpool_additions": [
+    "2 oz Citra (12% AA) (20 min)",
+    "1 oz Simcoe (13% AA) (20 min)"
+   ],
+   "mash_additions": [],
+   "dry_hops": [
+    "2 oz Citra (12% AA) - day 3",
+    "1 oz Mosaic (12.5% AA) - day 3"
+   ],
+   "water": {
+    "strike_gal": 5.95,
+    "sparge_gal": 3.65,
+    "total_gal": 9.6,
+    "pre_boil_gal": 6.72,
+    "strike_salts": [
+     "8.5 g Gypsum (CaSO4)",
+     "1.7 g Calcium chloride (CaCl2)",
+     "2.2 g Epsom salt (MgSO4)",
+     "0.4 g Canning salt (NaCl)"
+    ],
+    "sparge_salts": [
+     "5.2 g Gypsum (CaSO4)",
+     "1 g Calcium chloride (CaCl2)",
+     "1.4 g Epsom salt (MgSO4)",
+     "0.3 g Canning salt (NaCl)"
+    ],
+    "strike_lactic_ml": 4.3,
+    "sparge_lactic_ml": 0,
+    "sparge_temp_f": 168,
+    "target_ph": 5.35
+   },
+   "targets": {
+    "og": 1.055,
+    "fg": 1.01,
+    "abv": 5.8,
+    "ibu": 64.5,
+    "srm": 5.4,
+    "pre_boil_sg": 1.043
+   },
+   "ferment_temp_f": 66,
+   "yeast": [
+    "Fermentis US-05 SafAle US-05"
+   ],
+   "source": {
+    "app": "brewhouse",
+    "id": "sample-west-coast-ipa",
+    "updated": "2026-12-07T21:42:15.398Z"
+   }
+  }
+ }
+}

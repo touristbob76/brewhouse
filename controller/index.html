@@ -229,7 +229,7 @@ async function uploadLog(id,b){b.disabled=true;b.textContent='Uploading...';awai
 let R;
 async function openRecipe(){R=await(await fetch('/api/recipe')).json();renderRecipe();dRecipe.showModal()}
 function renderRecipe(){const u=deg();
- let h=`<fieldset><legend>Brew</legend><label>Brew name <input size=30 id=r_name value="${esc(R.name)}" onchange="R.name=this.value"></label> <span class=mut>used to name the brew log</span><br>
+ let h=`<fieldset><legend>Recipe library (Brewhouse app)</legend><div id=libBox class=mut>Checking the library...</div></fieldset>`+appInfo()+`<fieldset><legend>Brew</legend><label>Brew name <input size=30 id=r_name value="${esc(R.name)}" onchange="R.name=this.value"></label> <span class=mut>used to name the brew log</span><br>
  <label>Tilt for fermentation <select onchange="R.tilt=this.value"><option value="">None</option>${((cfg.tilts||{}).slots||[]).filter(s=>s.color).map(s=>`<option value="${s.color}" ${R.tilt==s.color?'selected':''}>${esc(s.name||s.color)} (${s.color})</option>`).join('')}</select></label>
  <span class=mut>logging starts when the brew day finishes</span></fieldset><fieldset><legend>Heat water</legend><label><input type=checkbox ${R.heat_enabled?'checked':''} onchange="R.heat_enabled=this.checked"> Pre-heat water first</label><br>
  <label>HLT hold <input type=number step=0.5 value=${disp(R.hlt_temp)} onchange="R.hlt_temp=toC(this.value)">${u}</label>
@@ -248,7 +248,23 @@ function renderRecipe(){const u=deg();
  h+=`<button onclick="R.hops.push({name:'Hop',min:10});renderRecipe()">+ Add hop</button></fieldset>
  <fieldset><legend>Whirlpool</legend><label>Duration <input type=number value=${R.whirlpool_min} onchange="R.whirlpool_min=+this.value"> min (0 = none; uses the mash pump)</label><br>
  <label>Hold at <input type=number step=0.5 value=${R.whirlpool_temp?disp(R.whirlpool_temp):0} onchange="R.whirlpool_temp=+this.value?toC(this.value):0">${u} (0 = heater off, no hold). Timer starts when wort reaches this temp.</label></fieldset>`;
- $('rBody').innerHTML=h}
+ $('rBody').innerHTML=h;loadLib()}
+function appInfo(){const w=R.water,t=R.targets;if(!w&&!t)return '';const L=[];
+ if(w&&w.strike_gal)L.push(`Strike <b>${w.strike_gal} gal</b>${(w.strike_salts||[]).length||w.strike_lactic_ml?' + '+[...(w.strike_salts||[]),w.strike_lactic_ml?w.strike_lactic_ml+' ml lactic':''].filter(Boolean).map(esc).join(', '):''}`);
+ if(w&&w.sparge_gal)L.push(`Sparge <b>${w.sparge_gal} gal</b> at ${w.sparge_temp_f} &deg;F${(w.sparge_salts||[]).length?' + '+w.sparge_salts.map(esc).join(', '):''}${w.sparge_lactic_ml?', '+w.sparge_lactic_ml+' ml lactic':''}`);
+ if(w&&w.pre_boil_gal)L.push(`Pre-boil ${w.pre_boil_gal} gal`+(t&&t.pre_boil_sg?` at ${t.pre_boil_sg.toFixed(3)}`:''));
+ if(t&&t.og)L.push(`Targets: OG ${t.og.toFixed(3)}, FG ${t.fg.toFixed(3)}, ${t.abv}% ABV, ${t.ibu} IBU`);
+ if((R.mash_additions||[]).length)L.push('Mash additions: '+R.mash_additions.map(esc).join(', '));
+ if((R.whirlpool_additions||[]).length)L.push('Whirlpool: '+R.whirlpool_additions.map(esc).join(', '));
+ if((R.dry_hops||[]).length)L.push('Dry hop: '+R.dry_hops.map(esc).join(', '));
+ return `<fieldset><legend>From the recipe app</legend>${L.map(x=>`<div>${x}</div>`).join('')}<div class=mut>Shown on the brew-day steps. Edit these in the Brewhouse app and load the recipe again.</div></fieldset>`}
+async function loadLib(){const b=$('libBox');let j;try{j=await(await fetch('/api/library')).json()}catch(e){b.textContent='Library unavailable.';return}
+ if(!j.ok){b.innerHTML=esc(j.msg)+' <span class=mut>(Settings &gt; Recipe library)</span>';return}
+ const n=j.next||{};b.innerHTML=(n.path?`<div class=row>Next brew day: <b>${esc(n.name||n.path)}</b> <button class=pri onclick="libLoad({next:true})">Load next brew</button></div>`:'<div>No recipe sent from the app yet.</div>')+
+  `<div class=row><select id=libSel>${j.recipes.map(r=>`<option value="${esc(r.path)}">${esc(r.name)}</option>`).join('')}</select><button onclick="libLoad({path:libSel.value})">Load</button></div>
+  <div class=mut>Loading replaces the recipe below with the one from the library.</div>`}
+async function libLoad(b){const r=await api('library/load',b),j=await r.json();if(!j.ok){alert(j.msg);return}
+ R=await(await fetch('/api/recipe')).json();renderRecipe()}
 async function saveRecipe(){R.hops.sort((a,b)=>b.min-a.min);await api('recipe',R);dRecipe.close()}
 
 /* ---------- settings ---------- */
@@ -271,6 +287,9 @@ async function openSettings(){cfg=await(await fetch('/api/config')).json();sound
  <div class=mut>Install the free ntfy app on your phone and subscribe to this topic. Keep the topic secret (anyone who knows it can read it). Save &amp; apply before testing; leave empty to turn off.</div></fieldset>
  <fieldset><legend>Brew log - Google Drive</legend><label>rclone remote <input size=14 id=s_gd_remote value="${esc((cfg.gdrive||{}).remote)}" placeholder="gdrive"></label> <label>Folder <input size=18 id=s_gd_folder value="${esc((cfg.gdrive||{}).folder||'Brew Logs')}"></label>
  <div class=mut>Finished logs are always saved on the Pi (Logs button). To also send them to Google Drive as a Google Doc, set up rclone on the Pi and enter its remote name here. Leave empty to keep logs on the Pi only.</div></fieldset>
+ <fieldset><legend>Recipe library (Brewhouse app on GitHub)</legend><label>Repo <input size=24 id=s_lib_repo value="${esc((cfg.library||{}).repo)}" placeholder="owner/brewhouse"></label> <label>Branch <input size=8 id=s_lib_branch value="${esc((cfg.library||{}).branch||'main')}"></label><br>
+ <label>Token <input size=36 type=password id=s_lib_token value="${esc((cfg.library||{}).token)}" placeholder="github_pat_..."></label>
+ <div class=mut>Use a fine-grained GitHub token with read-only access to Contents on this repo only. Then use Recipe &gt; Load next brew.</div></fieldset>
  <fieldset><legend>Tilt hydrometers (Bluetooth)</legend><div class=mut id=tl_status></div>
  ${[0,1,2,3].map(i=>{const s=((cfg.tilts||{}).slots||[])[i]||{};return `<div style="margin:5px 0;padding:4px 0;border-top:1px solid #8794a855"><div class=row><b>${i+1}</b>
   <select id=s_tc_${i}><option value="">(unused)</option>${TILT_COLORS.map(c=>`<option value=${c} ${s.color==c?'selected':''}>${c[0].toUpperCase()+c.slice(1)}</option>`).join('')}</select>
@@ -296,7 +315,7 @@ async function saveSettings(){const g=id=>$(id).value;
  const n={unit,name:g('s_name')||'Brew House',sounds:cfg.sounds||{},probes:{},pins:{},active_low:{},max:{},gains:{},boil_temp:c(g('s_bt'))};
  ['hlt','mash','boil'].forEach(x=>{n.probes[x]=g('s_pr_'+x);n.max[x]=c(g('s_mx_'+x))});n.probes.chiller=g('s_pr_chiller');
  n.tilts={slots:[0,1,2,3].map(i=>({color:$('s_tc_'+i).value,name:$('s_tn_'+i).value.trim(),sg_offset:+$('s_to_'+i).value||0,temp_offset:+$('s_tt_'+i).value||0}))};
- const fm=+g('s_fm'),fu=+g('s_fu');n.ferment={log_minutes:fm>=1?fm:15,upload_hours:fu>=0?fu:12};n.gdrive={remote:g('s_gd_remote').trim(),folder:g('s_gd_folder').trim()||'Brew Logs'};n.ntfy={server:g('s_ntfy_srv')||'https://ntfy.sh',topic:g('s_ntfy_topic').trim()};n.pwm={hlt:Math.max(1,Math.min(30,+g('s_pw_hlt')||2)),boil:Math.max(1,Math.min(30,+g('s_pw_boil')||5))};
+ const fm=+g('s_fm'),fu=+g('s_fu');n.ferment={log_minutes:fm>=1?fm:15,upload_hours:fu>=0?fu:12};n.gdrive={remote:g('s_gd_remote').trim(),folder:g('s_gd_folder').trim()||'Brew Logs'};n.ntfy={server:g('s_ntfy_srv')||'https://ntfy.sh',topic:g('s_ntfy_topic').trim()};n.library={repo:g('s_lib_repo').trim(),branch:g('s_lib_branch').trim()||'main',token:g('s_lib_token').trim()};n.pwm={hlt:Math.max(1,Math.min(30,+g('s_pw_hlt')||2)),boil:Math.max(1,Math.min(30,+g('s_pw_boil')||5))};
  ['hlt_heater','boil_heater','pump_water','pump_mash'].forEach(k=>{n.pins[k]=+g('s_pin_'+k);if(k.startsWith('pump'))n.active_low[k]=$('s_al_'+k).checked});
  ['hlt','boil'].forEach(x=>n.gains[x]=[0,1,2].map(i=>+g('s_g_'+x+i)));
  await api('config',n);cfg=await(await fetch('/api/config')).json();applyPrefs();buildControls();dSet.close()}

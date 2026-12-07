@@ -1,0 +1,552 @@
+[
+ {
+  "name": "California Ale",
+  "lab": "White Labs",
+  "code": "WLP001",
+  "attenuation": 76.0,
+  "temp_min_f": 68.0,
+  "temp_max_f": 73.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "English Ale",
+  "lab": "White Labs",
+  "code": "WLP002",
+  "attenuation": 68.0,
+  "temp_min_f": 65.0,
+  "temp_max_f": 68.0,
+  "flocculation": "Very High",
+  "form": "Liquid"
+ },
+ {
+  "name": "German Ale/K\u00f6lsch",
+  "lab": "White Labs",
+  "code": "WLP029",
+  "attenuation": 75.0,
+  "temp_min_f": 65.0,
+  "temp_max_f": 69.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Irish Ale",
+  "lab": "White Labs",
+  "code": "WLP004",
+  "attenuation": 72.0,
+  "temp_min_f": 65.0,
+  "temp_max_f": 68.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "London Ale",
+  "lab": "White Labs",
+  "code": "WLP013",
+  "attenuation": 71.0,
+  "temp_min_f": 66.0,
+  "temp_max_f": 71.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Hefeweizen",
+  "lab": "White Labs",
+  "code": "WLP300",
+  "attenuation": 74.0,
+  "temp_min_f": 68.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "Belgian Saison I",
+  "lab": "White Labs",
+  "code": "WLP565",
+  "attenuation": 70.0,
+  "temp_min_f": 68.0,
+  "temp_max_f": 75.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Abbey Ale",
+  "lab": "White Labs",
+  "code": "WLP530",
+  "attenuation": 78.0,
+  "temp_min_f": 66.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Pilsner Lager",
+  "lab": "White Labs",
+  "code": "WLP800",
+  "attenuation": 74.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 55.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "German Lager",
+  "lab": "White Labs",
+  "code": "WLP830",
+  "attenuation": 76.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 55.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Mexican Lager",
+  "lab": "White Labs",
+  "code": "WLP940",
+  "attenuation": 74.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 55.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "American Ale",
+  "lab": "Wyeast",
+  "code": "1056",
+  "attenuation": 75.0,
+  "temp_min_f": 60.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "London ESB",
+  "lab": "Wyeast",
+  "code": "1968",
+  "attenuation": 69.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Very High",
+  "form": "Liquid"
+ },
+ {
+  "name": "Irish Ale",
+  "lab": "Wyeast",
+  "code": "1084",
+  "attenuation": 73.0,
+  "temp_min_f": 62.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Northwest Ale",
+  "lab": "Wyeast",
+  "code": "1332",
+  "attenuation": 69.0,
+  "temp_min_f": 65.0,
+  "temp_max_f": 75.0,
+  "flocculation": "High",
+  "form": "Liquid"
+ },
+ {
+  "name": "London Ale III",
+  "lab": "Wyeast",
+  "code": "1318",
+  "attenuation": 73.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 74.0,
+  "flocculation": "High",
+  "form": "Liquid"
+ },
+ {
+  "name": "K\u00f6lsch",
+  "lab": "Wyeast",
+  "code": "2565",
+  "attenuation": 75.0,
+  "temp_min_f": 56.0,
+  "temp_max_f": 70.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "Weihenstephan Weizen",
+  "lab": "Wyeast",
+  "code": "3068",
+  "attenuation": 75.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 75.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "Belgian Saison",
+  "lab": "Wyeast",
+  "code": "3724",
+  "attenuation": 80.0,
+  "temp_min_f": 70.0,
+  "temp_max_f": 95.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "French Saison",
+  "lab": "Wyeast",
+  "code": "3711",
+  "attenuation": 80.0,
+  "temp_min_f": 65.0,
+  "temp_max_f": 77.0,
+  "flocculation": "Low",
+  "form": "Liquid"
+ },
+ {
+  "name": "Trappist High Gravity",
+  "lab": "Wyeast",
+  "code": "3787",
+  "attenuation": 77.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 78.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Bohemian Lager",
+  "lab": "Wyeast",
+  "code": "2124",
+  "attenuation": 75.0,
+  "temp_min_f": 48.0,
+  "temp_max_f": 58.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Bavarian Lager",
+  "lab": "Wyeast",
+  "code": "2206",
+  "attenuation": 75.0,
+  "temp_min_f": 46.0,
+  "temp_max_f": 58.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Flagship",
+  "lab": "Imperial",
+  "code": "A07",
+  "attenuation": 75.0,
+  "temp_min_f": 60.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Juice",
+  "lab": "Imperial",
+  "code": "A38",
+  "attenuation": 74.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Pub",
+  "lab": "Imperial",
+  "code": "A09",
+  "attenuation": 72.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 70.0,
+  "flocculation": "Very High",
+  "form": "Liquid"
+ },
+ {
+  "name": "Barbarian",
+  "lab": "Imperial",
+  "code": "A04",
+  "attenuation": 76.0,
+  "temp_min_f": 62.0,
+  "temp_max_f": 70.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Dry Hop",
+  "lab": "Imperial",
+  "code": "A24",
+  "attenuation": 76.0,
+  "temp_min_f": 62.0,
+  "temp_max_f": 70.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Global",
+  "lab": "Imperial",
+  "code": "L13",
+  "attenuation": 75.0,
+  "temp_min_f": 46.0,
+  "temp_max_f": 56.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Tartan",
+  "lab": "Imperial",
+  "code": "A31",
+  "attenuation": 74.0,
+  "temp_min_f": 62.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "Kveik Voss",
+  "lab": "Omega",
+  "code": "OYL-061",
+  "attenuation": 78.0,
+  "temp_min_f": 72.0,
+  "temp_max_f": 98.0,
+  "flocculation": "Very High",
+  "form": "Liquid"
+ },
+ {
+  "name": "Hornindal Kveik",
+  "lab": "Omega",
+  "code": "OYL-091",
+  "attenuation": 80.0,
+  "temp_min_f": 72.0,
+  "temp_max_f": 98.0,
+  "flocculation": "High",
+  "form": "Liquid"
+ },
+ {
+  "name": "DIPA Ale",
+  "lab": "Omega",
+  "code": "OYL-052",
+  "attenuation": 75.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Liquid"
+ },
+ {
+  "name": "British Ale V",
+  "lab": "Omega",
+  "code": "OYL-011",
+  "attenuation": 72.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "High",
+  "form": "Liquid"
+ },
+ {
+  "name": "SafAle US-05",
+  "lab": "Fermentis",
+  "code": "US-05",
+  "attenuation": 81.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ },
+ {
+  "name": "SafAle S-04",
+  "lab": "Fermentis",
+  "code": "S-04",
+  "attenuation": 75.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 68.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "SafAle K-97",
+  "lab": "Fermentis",
+  "code": "K-97",
+  "attenuation": 81.0,
+  "temp_min_f": 54.0,
+  "temp_max_f": 77.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ },
+ {
+  "name": "SafAle BE-256",
+  "lab": "Fermentis",
+  "code": "BE-256",
+  "attenuation": 86.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 68.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "SafAle T-58",
+  "lab": "Fermentis",
+  "code": "T-58",
+  "attenuation": 75.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 75.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ },
+ {
+  "name": "SafAle WB-06",
+  "lab": "Fermentis",
+  "code": "WB-06",
+  "attenuation": 86.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 75.0,
+  "flocculation": "Low",
+  "form": "Dry"
+ },
+ {
+  "name": "SafLager W-34/70",
+  "lab": "Fermentis",
+  "code": "W-34/70",
+  "attenuation": 83.0,
+  "temp_min_f": 48.0,
+  "temp_max_f": 59.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "SafLager S-23",
+  "lab": "Fermentis",
+  "code": "S-23",
+  "attenuation": 82.0,
+  "temp_min_f": 48.0,
+  "temp_max_f": 59.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "SafLager S-189",
+  "lab": "Fermentis",
+  "code": "S-189",
+  "attenuation": 84.0,
+  "temp_min_f": 48.0,
+  "temp_max_f": 59.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew BRY-97",
+  "lab": "Lallemand",
+  "code": "BRY-97",
+  "attenuation": 78.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 72.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Nottingham",
+  "lab": "Lallemand",
+  "code": "Nottingham",
+  "attenuation": 79.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 72.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Verdant IPA",
+  "lab": "Lallemand",
+  "code": "Verdant",
+  "attenuation": 76.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Voss Kveik",
+  "lab": "Lallemand",
+  "code": "Voss",
+  "attenuation": 80.0,
+  "temp_min_f": 77.0,
+  "temp_max_f": 104.0,
+  "flocculation": "Very High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Belle Saison",
+  "lab": "Lallemand",
+  "code": "Belle Saison",
+  "attenuation": 86.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 95.0,
+  "flocculation": "Low",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Munich Classic",
+  "lab": "Lallemand",
+  "code": "Munich Classic",
+  "attenuation": 78.0,
+  "temp_min_f": 62.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Low",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew London",
+  "lab": "Lallemand",
+  "code": "London",
+  "attenuation": 70.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Diamond Lager",
+  "lab": "Lallemand",
+  "code": "Diamond",
+  "attenuation": 80.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 59.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew Novalager",
+  "lab": "Lallemand",
+  "code": "NovaLager",
+  "attenuation": 80.0,
+  "temp_min_f": 50.0,
+  "temp_max_f": 68.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ },
+ {
+  "name": "LalBrew WildBrew Philly Sour",
+  "lab": "Lallemand",
+  "code": "Philly Sour",
+  "attenuation": 80.0,
+  "temp_min_f": 68.0,
+  "temp_max_f": 77.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "Mangrove Jack's M44 US West Coast",
+  "lab": "Mangrove Jack's",
+  "code": "M44",
+  "attenuation": 80.0,
+  "temp_min_f": 59.0,
+  "temp_max_f": 73.0,
+  "flocculation": "High",
+  "form": "Dry"
+ },
+ {
+  "name": "Mangrove Jack's M36 Liberty Bell",
+  "lab": "Mangrove Jack's",
+  "code": "M36",
+  "attenuation": 78.0,
+  "temp_min_f": 64.0,
+  "temp_max_f": 72.0,
+  "flocculation": "Medium",
+  "form": "Dry"
+ }
+]

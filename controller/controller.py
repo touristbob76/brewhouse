@@ -12,6 +12,7 @@ DEFAULT = {"unit": "F", "name": "Brew House", "sounds": {},
            "max": {"hlt": 90.0, "boil": 105.0, "mash": 85.0},
            "ntfy": {"server": "https://ntfy.sh", "topic": ""},
            "gdrive": {"remote": "", "folder": "Brew Logs"},   # rclone remote name + Drive folder for brew logs
+           "library": {"repo": "", "branch": "main", "token": ""},   # Brewhouse recipe repo on GitHub (read-only token)
            "tilts": {"slots": [{"color": "", "name": "", "sg_offset": 0.0, "temp_offset": 0.0} for _ in range(4)]},   # up to 4 Tilts, by colour
            "ferment": {"log_minutes": 15, "upload_hours": 12, "stable_hours": 24, "stable_sg": 0.002},
            "calibration": {n: {"offset": 0.0, "gain": 1.0, "lag_s": 0.0} for n in ("hlt", "mash", "boil", "chiller")},   # corrected = raw * gain + offset (deg C); lag_s = probe/thermowell response time (0 = off)

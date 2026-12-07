@@ -1,0 +1,261 @@
+[
+ {
+  "name": "Whirlfloc Tablet",
+  "type": "Fining",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "each"
+ },
+ {
+  "name": "Irish Moss",
+  "type": "Fining",
+  "use": "Boil",
+  "time": 15.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Yeast Nutrient",
+  "type": "Nutrient",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Servomyces",
+  "type": "Nutrient",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "each"
+ },
+ {
+  "name": "Wyeast Nutrient Blend",
+  "type": "Nutrient",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Gelatin",
+  "type": "Fining",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Biofine Clear",
+  "type": "Fining",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "ml"
+ },
+ {
+  "name": "Gypsum (CaSO4)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Calcium Chloride (CaCl2)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Epsom Salt (MgSO4)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Canning Salt (NaCl)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Baking Soda (NaHCO3)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Chalk (CaCO3)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Pickling Lime (Ca(OH)2)",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "g"
+ },
+ {
+  "name": "Lactic Acid 88%",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "ml"
+ },
+ {
+  "name": "Phosphoric Acid 10%",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "ml"
+ },
+ {
+  "name": "Campden Tablet",
+  "type": "Water Agent",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "each"
+ },
+ {
+  "name": "Amylase Enzyme",
+  "type": "Other",
+  "use": "Mash",
+  "time": 60.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Clarity Ferm",
+  "type": "Other",
+  "use": "Primary",
+  "time": 0.0,
+  "unit": "ml"
+ },
+ {
+  "name": "Ascorbic Acid",
+  "type": "Other",
+  "use": "Bottling",
+  "time": 0.0,
+  "unit": "g"
+ },
+ {
+  "name": "Lactase",
+  "type": "Other",
+  "use": "Primary",
+  "time": 0.0,
+  "unit": "g"
+ },
+ {
+  "name": "Coriander Seed",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 5.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Sweet Orange Peel",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 5.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Bitter Orange Peel",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 5.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Grains of Paradise",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 5.0,
+  "unit": "g"
+ },
+ {
+  "name": "Cinnamon Stick",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 5.0,
+  "unit": "each"
+ },
+ {
+  "name": "Vanilla Bean",
+  "type": "Flavor",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "each"
+ },
+ {
+  "name": "Cacao Nibs",
+  "type": "Flavor",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Coffee Beans",
+  "type": "Flavor",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Ginger Root",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Salt (Gose)",
+  "type": "Spice",
+  "use": "Boil",
+  "time": 10.0,
+  "unit": "g"
+ },
+ {
+  "name": "Lemon Zest",
+  "type": "Spice",
+  "use": "Whirlpool",
+  "time": 0.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Fruit Puree",
+  "type": "Flavor",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "lb"
+ },
+ {
+  "name": "Oak Cubes",
+  "type": "Flavor",
+  "use": "Secondary",
+  "time": 0.0,
+  "unit": "oz"
+ },
+ {
+  "name": "Pectic Enzyme",
+  "type": "Other",
+  "use": "Primary",
+  "time": 0.0,
+  "unit": "tsp"
+ },
+ {
+  "name": "Fermcap-S (Antifoam)",
+  "type": "Other",
+  "use": "Boil",
+  "time": 60.0,
+  "unit": "drops"
+ },
+ {
+  "name": "Priming Sugar",
+  "type": "Other",
+  "use": "Bottling",
+  "time": 0.0,
+  "unit": "oz"
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "source": {"name": "Reverse osmosis", "ca": 1, "mg": 0, "na": 2, "so4": 1, "cl": 2, "hco3": 3},
+ "acid": {"name": "Lactic acid", "strength_pct": 88, "meq_per_ml": 11.8},
+ "targets": [
+  {"name": "Balanced", "ca": 60, "mg": 5, "na": 10, "so4": 80, "cl": 80},
+  {"name": "Hoppy / West Coast IPA", "ca": 110, "mg": 10, "na": 10, "so4": 250, "cl": 50},
+  {"name": "Juicy / Hazy IPA", "ca": 100, "mg": 10, "na": 15, "so4": 100, "cl": 175},
+  {"name": "Malty", "ca": 60, "mg": 5, "na": 20, "so4": 50, "cl": 100},
+  {"name": "Pilsner (soft)", "ca": 30, "mg": 3, "na": 5, "so4": 30, "cl": 30},
+  {"name": "Dark / Stout", "ca": 60, "mg": 10, "na": 30, "so4": 60, "cl": 80}
+ ]
+}

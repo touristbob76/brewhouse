@@ -1,0 +1,744 @@
+[
+ {
+  "name": "Admiral",
+  "origin": "UK",
+  "alpha": 14.5,
+  "beta": 5.6,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Ahtanum",
+  "origin": "US",
+  "alpha": 6.0,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Amarillo",
+  "origin": "US",
+  "alpha": 9.2,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Apollo",
+  "origin": "US",
+  "alpha": 18.0,
+  "beta": 7.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Azacca",
+  "origin": "US",
+  "alpha": 14.0,
+  "beta": 4.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Bravo",
+  "origin": "US",
+  "alpha": 15.5,
+  "beta": 3.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Brewer's Gold",
+  "origin": "UK",
+  "alpha": 8.0,
+  "beta": 3.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Bullion",
+  "origin": "UK",
+  "alpha": 8.0,
+  "beta": 4.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Cascade",
+  "origin": "US",
+  "alpha": 6.0,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Centennial",
+  "origin": "US",
+  "alpha": 10.0,
+  "beta": 4.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Challenger",
+  "origin": "UK",
+  "alpha": 7.5,
+  "beta": 4.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Chinook",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 3.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Citra",
+  "origin": "US",
+  "alpha": 12.0,
+  "beta": 3.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Cluster",
+  "origin": "US",
+  "alpha": 7.0,
+  "beta": 4.8,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Columbus (CTZ)",
+  "origin": "US",
+  "alpha": 15.0,
+  "beta": 4.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Comet",
+  "origin": "US",
+  "alpha": 10.0,
+  "beta": 4.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Crystal",
+  "origin": "US",
+  "alpha": 4.5,
+  "beta": 5.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "El Dorado",
+  "origin": "US",
+  "alpha": 15.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Ekuanot",
+  "origin": "US",
+  "alpha": 14.5,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Eureka",
+  "origin": "US",
+  "alpha": 19.0,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "First Gold",
+  "origin": "UK",
+  "alpha": 7.5,
+  "beta": 3.3,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Fuggle",
+  "origin": "UK",
+  "alpha": 4.5,
+  "beta": 2.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Galaxy",
+  "origin": "AU",
+  "alpha": 14.0,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Galena",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 8.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Glacier",
+  "origin": "US",
+  "alpha": 5.5,
+  "beta": 7.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Golding (East Kent)",
+  "origin": "UK",
+  "alpha": 5.0,
+  "beta": 2.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Golding (US)",
+  "origin": "US",
+  "alpha": 5.0,
+  "beta": 3.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Hallertau Blanc",
+  "origin": "DE",
+  "alpha": 10.0,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Hallertau Mittelfr\u00fch",
+  "origin": "DE",
+  "alpha": 4.0,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Hallertauer (US)",
+  "origin": "US",
+  "alpha": 4.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Herkules",
+  "origin": "DE",
+  "alpha": 16.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Hersbrucker",
+  "origin": "DE",
+  "alpha": 3.0,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "HBC 586",
+  "origin": "US",
+  "alpha": 11.0,
+  "beta": 7.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Idaho 7",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 4.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Jarrylo",
+  "origin": "US",
+  "alpha": 16.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Kohatu",
+  "origin": "NZ",
+  "alpha": 6.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Lemondrop",
+  "origin": "US",
+  "alpha": 6.0,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Liberty",
+  "origin": "US",
+  "alpha": 4.5,
+  "beta": 3.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Loral",
+  "origin": "US",
+  "alpha": 11.5,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Magnum",
+  "origin": "DE",
+  "alpha": 14.0,
+  "beta": 6.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Magnum (US)",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 5.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Mandarina Bavaria",
+  "origin": "DE",
+  "alpha": 8.5,
+  "beta": 5.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Mosaic",
+  "origin": "US",
+  "alpha": 12.5,
+  "beta": 3.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Motueka",
+  "origin": "NZ",
+  "alpha": 7.0,
+  "beta": 5.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Mt. Hood",
+  "origin": "US",
+  "alpha": 5.5,
+  "beta": 6.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Nelson Sauvin",
+  "origin": "NZ",
+  "alpha": 12.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Northern Brewer",
+  "origin": "DE",
+  "alpha": 8.5,
+  "beta": 4.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Nugget",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 4.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Pacific Gem",
+  "origin": "NZ",
+  "alpha": 14.0,
+  "beta": 8.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Pacific Jade",
+  "origin": "NZ",
+  "alpha": 13.0,
+  "beta": 7.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Pacifica",
+  "origin": "NZ",
+  "alpha": 5.5,
+  "beta": 6.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Perle",
+  "origin": "DE",
+  "alpha": 7.5,
+  "beta": 4.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Phoenix",
+  "origin": "UK",
+  "alpha": 10.0,
+  "beta": 4.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Pride of Ringwood",
+  "origin": "AU",
+  "alpha": 9.0,
+  "beta": 5.5,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Progress",
+  "origin": "UK",
+  "alpha": 6.0,
+  "beta": 2.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Riwaka",
+  "origin": "NZ",
+  "alpha": 5.5,
+  "beta": 4.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Saaz",
+  "origin": "CZ",
+  "alpha": 3.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Saaz (US)",
+  "origin": "US",
+  "alpha": 4.0,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Sabro",
+  "origin": "US",
+  "alpha": 14.0,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Santiam",
+  "origin": "US",
+  "alpha": 6.0,
+  "beta": 7.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Saphir",
+  "origin": "DE",
+  "alpha": 3.5,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Simcoe",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 4.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Sorachi Ace",
+  "origin": "JP",
+  "alpha": 12.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Spalter",
+  "origin": "DE",
+  "alpha": 4.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Spalter Select",
+  "origin": "DE",
+  "alpha": 5.0,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Sterling",
+  "origin": "US",
+  "alpha": 7.5,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Strata",
+  "origin": "US",
+  "alpha": 12.5,
+  "beta": 2.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Styrian Golding (Celeia)",
+  "origin": "SI",
+  "alpha": 4.5,
+  "beta": 3.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Summit",
+  "origin": "US",
+  "alpha": 17.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Talus",
+  "origin": "US",
+  "alpha": 9.0,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Target",
+  "origin": "UK",
+  "alpha": 11.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Tettnanger",
+  "origin": "DE",
+  "alpha": 4.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Tettnang (US)",
+  "origin": "US",
+  "alpha": 4.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Topaz",
+  "origin": "AU",
+  "alpha": 16.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Ultra",
+  "origin": "US",
+  "alpha": 4.5,
+  "beta": 3.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Vic Secret",
+  "origin": "AU",
+  "alpha": 16.0,
+  "beta": 6.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Wai-iti",
+  "origin": "NZ",
+  "alpha": 3.0,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Waimea",
+  "origin": "NZ",
+  "alpha": 16.0,
+  "beta": 8.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Wakatu",
+  "origin": "NZ",
+  "alpha": 7.5,
+  "beta": 8.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Warrior",
+  "origin": "US",
+  "alpha": 16.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Willamette",
+  "origin": "US",
+  "alpha": 5.0,
+  "beta": 3.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Zeus",
+  "origin": "US",
+  "alpha": 15.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Zappa",
+  "origin": "US",
+  "alpha": 6.5,
+  "beta": 6.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Cashmere",
+  "origin": "US",
+  "alpha": 8.0,
+  "beta": 7.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Calypso",
+  "origin": "US",
+  "alpha": 13.0,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Denali",
+  "origin": "US",
+  "alpha": 14.5,
+  "beta": 4.5,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Mosaic Cryo",
+  "origin": "US",
+  "alpha": 23.0,
+  "beta": 7.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Citra Cryo",
+  "origin": "US",
+  "alpha": 23.0,
+  "beta": 6.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Simcoe Cryo",
+  "origin": "US",
+  "alpha": 24.0,
+  "beta": 7.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Nelson Sauvin Cryo",
+  "origin": "NZ",
+  "alpha": 22.0,
+  "beta": 11.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Citra Incognito",
+  "origin": "US",
+  "alpha": 0.0,
+  "beta": 0.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Mosaic Incognito",
+  "origin": "US",
+  "alpha": 0.0,
+  "beta": 0.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Hop Extract (CO2)",
+  "origin": "US",
+  "alpha": 50.0,
+  "beta": 0.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Bramling Cross",
+  "origin": "UK",
+  "alpha": 6.0,
+  "beta": 3.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Jester",
+  "origin": "UK",
+  "alpha": 7.5,
+  "beta": 5.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Olicana",
+  "origin": "UK",
+  "alpha": 7.5,
+  "beta": 6.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Ella",
+  "origin": "AU",
+  "alpha": 15.0,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Enigma",
+  "origin": "AU",
+  "alpha": 17.0,
+  "beta": 5.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Southern Cross",
+  "origin": "NZ",
+  "alpha": 13.0,
+  "beta": 6.0,
+  "purpose": "Dual"
+ },
+ {
+  "name": "Nectaron",
+  "origin": "NZ",
+  "alpha": 11.5,
+  "beta": 4.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Superdelic",
+  "origin": "NZ",
+  "alpha": 12.0,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Barbe Rouge",
+  "origin": "FR",
+  "alpha": 8.5,
+  "beta": 4.0,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Strisselspalt",
+  "origin": "FR",
+  "alpha": 2.0,
+  "beta": 4.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Huell Melon",
+  "origin": "DE",
+  "alpha": 7.5,
+  "beta": 6.5,
+  "purpose": "Aroma"
+ },
+ {
+  "name": "Polaris",
+  "origin": "DE",
+  "alpha": 20.0,
+  "beta": 5.0,
+  "purpose": "Bittering"
+ },
+ {
+  "name": "Tradition",
+  "origin": "DE",
+  "alpha": 6.0,
+  "beta": 4.5,
+  "purpose": "Aroma"
+ }
+]

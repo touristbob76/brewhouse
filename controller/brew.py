@@ -13,6 +13,14 @@ def load_recipe():
     return r
 def save_recipe(r): json.dump(r, open(RECIPE_FILE, "w"), indent=1)
 
+def _vols(w):
+    """'Heat water' detail: strike and sparge volumes when the recipe came from the Brewhouse app."""
+    if not w.get("strike_gal"): return ""
+    return f" - strike {w['strike_gal']:g} gal (boil kettle), sparge {w.get('sparge_gal', 0):g} gal (HLT)"
+def _adds(salts, lactic, extra):
+    items = list(salts or []) + ([f"{lactic:g} ml lactic acid"] if lactic else []) + list(extra or [])
+    return (" - add " + ", ".join(items)) if items else ""
+
 class Sequencer:
     """Heat water (both pumps) -> dough in -> mash -> mash out -> transfer -> boil w/ hops -> whirlpool -> record results."""
     def __init__(self, ctl):
@@ -21,16 +29,23 @@ class Sequencer:
 
     def start(self):
         r = load_recipe(); self.recipe = r; self.power = r["boil_power"]; s = []
+        w, tg = r.get("water") or {}, r.get("targets") or {}       # extra brew-day detail from the Brewhouse recipe app (optional)
         if r["heat_enabled"]:
-            s.append(dict(type="heat", label="Heat water", hlt=r["hlt_temp"], boil=r["strike_temp"], btn="Water at temp - move on"))
-            s.append(dict(type="wait", keep=True, label="Transfer strike water to mash tun & dough in", btn="Dough-in done - start mash"))
+            s.append(dict(type="heat", label="Heat water" + _vols(w), hlt=r["hlt_temp"], boil=r["strike_temp"], btn="Water at temp - move on"))
+            s.append(dict(type="wait", keep=True, label="Transfer strike water to mash tun & dough in" + _adds(w.get("strike_salts"), w.get("strike_lactic_ml"), r.get("mash_additions")),
+                          btn="Dough-in done - start mash"))
         s += [dict(type="mash", label=m["name"], temp=m["temp"], min=m["min"]) for m in r["mash"]]
         if r["mashout"]: s.append(dict(type="mash", label="Mash out", temp=r["mashout_temp"], min=r["mashout_min"]))
-        s.append(dict(type="wait", label="Transfer wort to boil kettle", btn="Wort transferred - start boil"))
-        s.append(dict(type="boil", label="Boil", min=r["boil_min"]))
+        sparge = ""
+        if w.get("sparge_gal"):
+            sparge = f" - sparge {w['sparge_gal']:g} gal at {w.get('sparge_temp_f', 168):g} F" + _adds(w.get("sparge_salts"), w.get("sparge_lactic_ml"), None)
+            if w.get("pre_boil_gal"): sparge += f", collect {w['pre_boil_gal']:g} gal"
+        s.append(dict(type="wait", label="Transfer wort to boil kettle" + sparge, btn="Wort transferred - start boil"))
+        s.append(dict(type="boil", label="Boil" + (f" (pre-boil SG {tg['pre_boil_sg']:.3f})" if tg.get("pre_boil_sg") else ""), min=r["boil_min"]))
         if r["whirlpool_min"] > 0:
-            s.append(dict(type="whirlpool", label="Whirlpool", min=r["whirlpool_min"], temp=r["whirlpool_temp"]))
-        s.append(dict(type="log", label="Record fermenter volume & gravity", btn="Finish brew day"))
+            wa = r.get("whirlpool_additions") or []
+            s.append(dict(type="whirlpool", label="Whirlpool" + (" - add " + ", ".join(wa) if wa else ""), min=r["whirlpool_min"], temp=r["whirlpool_temp"]))
+        s.append(dict(type="log", label="Record fermenter volume & gravity" + (f" (target OG {tg['og']:.3f})" if tg.get("og") else ""), btn="Finish brew day"))
         self.steps, self.acked, self.due_logged, self.running, self.finished = s, set(), set(), True, False
         self.ctl.log.start(r.get("name") or "Untitled brew", r, self.ctl.cfg.get("name", "Brew House"), self.ctl.cfg.get("unit", "F"))
         self._enter(0)

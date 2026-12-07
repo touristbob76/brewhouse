@@ -1,0 +1,22 @@
+name: Pull recipes from Brewfather
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download recipes
+        env:
+          BREWFATHER_USER_ID: ${{ secrets.BREWFATHER_USER_ID }}
+          BREWFATHER_API_KEY: ${{ secrets.BREWFATHER_API_KEY }}
+        run: python3 tools/brewfather_pull.py
+      - name: Commit
+        run: |
+          git config user.name "brewfather-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add imports/brewfather
+          git diff --cached --quiet || git commit -m "Pull recipes from Brewfather"
+          git push
