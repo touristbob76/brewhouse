@@ -1,0 +1,116 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Brew Display</title>
+<style>
+:root{--card:#3a281a;--fg:#f8ebc8;--mut:#dcc79b;--b1:#f6dd8f;--b2:#c9962f;--b3:#6e4e10}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{color:var(--fg);font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;display:flex;flex-direction:column;overflow:hidden;cursor:none;user-select:none;
+ background:repeating-linear-gradient(90deg,#0000 0 40px,#0004 40px 42px),radial-gradient(ellipse at 50% -20%,#5a3d25,#1f140b 70%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 2.5vw;height:9vh;font-size:3.6vh;color:var(--b1);font-variant:small-caps;letter-spacing:.08em;text-shadow:0 1px 0 #000,0 0 8px #ffb30055;
+ background:linear-gradient(#5e4225,#2f2013);border-bottom:.5vh solid var(--b2);margin-bottom:1.2vh}
+#chl{display:flex;align-items:center;gap:1.2vw;font-size:2.6vh}#chl svg{height:5.4vh;width:auto}
+#alert{background:#9b1224;color:#fff;text-align:center;font-size:4vh;padding:.6vh;display:none;margin-bottom:1vh}
+.pn{background:radial-gradient(circle,#fff3c4 0 1px,#b8892a 2px,#5a3f0c 3px,#0000 4px) left .6vh top .6vh/9px 9px no-repeat,
+ radial-gradient(circle,#fff3c4 0 1px,#b8892a 2px,#5a3f0c 3px,#0000 4px) right .6vh top .6vh/9px 9px no-repeat,
+ radial-gradient(circle,#fff3c4 0 1px,#b8892a 2px,#5a3f0c 3px,#0000 4px) left .6vh bottom .6vh/9px 9px no-repeat,
+ radial-gradient(circle,#fff3c4 0 1px,#b8892a 2px,#5a3f0c 3px,#0000 4px) right .6vh bottom .6vh/9px 9px no-repeat,linear-gradient(#46321f,#33241a);
+ border:.35vh solid var(--b2);border-radius:1.2vw;box-shadow:inset 0 0 0 .25vh #1d1308,inset 0 0 0 .4vh var(--b3),0 .4vh 1vh #000a}
+.strip{margin:0 1.5vw 1.5vw;display:flex;justify-content:space-between;align-items:center;padding:0 2.4vw;height:14vh;gap:2vw}
+.l{font-size:2.2vh;color:var(--mut);letter-spacing:.1em}.sn{font-size:5.2vh;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);text-shadow:0 .2vh 0 #000}
+#tm svg{height:9.5vh;width:auto;display:block}#tm .txt{font-size:6vh;font-weight:700;color:#ffb347;text-shadow:0 0 1.2vh #ff8a1f88}
+main{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw;padding:0 1.5vw 1.5vw;min-height:0}
+.t{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:1.4vh 1.1vw 1.5vh;min-width:0;min-height:0}
+.n{width:92%;text-align:center;font-size:3.9vh;font-weight:700;color:#2a1704;background:linear-gradient(#fff0b0,#d4a437 55%,#8f6a18);border:.25vh solid #4a3208;border-radius:.8vh;padding:.2vh 0;font-variant:small-caps;letter-spacing:.04em;text-shadow:0 .15vh 0 #fff7}
+.gw{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center;padding:.4vh 0}.gw svg{height:100%;width:auto;display:block}
+.sl{font-size:2.1vh;color:var(--mut);letter-spacing:.1em}
+.win{background:radial-gradient(#2c170a,#0c0602);border:.35vh solid var(--b2);border-radius:.9vh;box-shadow:inset 0 0 1.2vh #000,0 .2vh 0 #fff4;padding:.5vh 1.2vw;display:flex;justify-content:center}.win svg{height:7.4vh;width:auto;display:block}
+.bar{width:90%;height:1.5vh;background:#1a0f06;border:1px solid var(--b2);border-radius:1vh;overflow:hidden;margin-top:.8vh}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ff3d00,#ffb300)}
+.tilts{display:none;gap:1.5vw;margin:0 1.5vw 1.5vw}
+.ti{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:.6vh 1.2vw}
+.ti .nm{display:flex;align-items:center;gap:.8vw;font-size:2.6vh;min-width:0;overflow:hidden;white-space:nowrap}.ti .nm span:last-child{overflow:hidden;text-overflow:ellipsis}
+.dot{width:2.4vh;height:2.4vh;border-radius:50%;flex:none;border:1px solid #fff6}.ti svg{height:5.2vh;width:auto;display:block}.ti .tp{font-size:2.4vh;color:var(--mut);white-space:nowrap}
+</style>
+<header><span id=name>Brew House</span><span id=chl></span><span id=clock></span></header>
+<div id=alert></div>
+<div class="strip pn"><div style="min-width:0"><div class=l id=sl></div><div class=sn id=sn></div></div><div id=tm></div></div>
+<main id=m></main>
+<div class=tilts id=tl></div>
+<script>
+const $=id=>document.getElementById(id);
+let cfg={unit:'F'},S=null,fails=0;
+let prefs={};try{prefs=JSON.parse(localStorage.prefs||'{}')}catch(e){}
+const names=Object.assign({boil:'Boil Kettle',mash:'Mash Tun',hlt:'HLT',chiller:'Chiller'},prefs.names||{});
+const F=()=>cfg.unit!='C',conv=c=>F()?c*9/5+32:c,U=()=>F()?'°F':'°C';
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- seven-segment digits, drawn as SVG (nixie-style glow) ---------- */
+const P={a:'8,5 12,1 28,1 32,5 28,9 12,9',b:'35,8 39,12 39,30 35,34 31,30 31,12',c:'35,36 39,40 39,58 35,62 31,58 31,40',
+ d:'8,65 12,61 28,61 32,65 28,69 12,69',e:'5,36 9,40 9,58 5,62 1,58 1,40',f:'5,8 9,12 9,30 5,34 1,30 1,12',g:'8,35 12,31 28,31 32,35 28,39 12,39'};
+const CH={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg','-':'g',O:'abcdef',F:'aefg',t:'defg',U:'bcdef',n:'ceg',E:'adefg',' ':''};
+/* Style options (remembered on this screen): /display?scheme=nixie|classic|white|amber|green&ghost=0..0.5&glow=0|1
+   ghost = how visible the unlit segments are (0 hides them, default 0.06). */
+const q=new URLSearchParams(location.search);let ds={};try{ds=JSON.parse(localStorage.displayStyle||'{}')}catch(e){}
+for(const k of['scheme','ghost','glow'])if(q.has(k))ds[k]=q.get(k);try{localStorage.displayStyle=JSON.stringify(ds)}catch(e){}
+const SCHEMES={nixie:{pv:'#ff9a3c',sv:'#ff9a3c',tm:'#ff9a3c',ch:'#ff9a3c'},classic:{pv:'#ff3d2e',sv:'#35e06f',tm:'#ffb020',ch:'#3fd0ff'},amber:{pv:'#ffb020',sv:'#ffb020',tm:'#ffb020',ch:'#ffb020'},
+ green:{pv:'#35e06f',sv:'#35e06f',tm:'#35e06f',ch:'#35e06f'},white:{pv:'#f2f4f8',sv:'#ffb020',tm:'#f2f4f8',ch:'#3fd0ff'}};
+const SC=SCHEMES[ds.scheme]||SCHEMES.nixie,GHOST=ds.ghost!=null&&ds.ghost!==''?Math.max(0,Math.min(.5,+ds.ghost)):.06;
+const mix=(hex,g,bg=[14,8,4])=>'#'+[1,3,5].map((i,j)=>Math.round(bg[j]+(parseInt(hex.substr(i,2),16)-bg[j])*g).toString(16).padStart(2,'0')).join('');
+const COL=Object.fromEntries(Object.entries(SC).map(([k,c])=>[k,[c,mix(c,GHOST)]]));COL.dim=[mix(SC.tm,.5),mix(SC.tm,GHOST)];
+const glow=c=>ds.glow=='0'?'':`style="filter:drop-shadow(0 0 .7vh ${c}99)"`;
+function led(str,[on,off],W=198){let x=0,o='';
+ for(const ch of str){
+  if(ch=='.'){o+=`<circle cx=${x+6} cy=66 r=4 fill="${on}"/>`;x+=14;continue}
+  if(ch==':'){o+=`<circle cx=${x+6} cy=24 r=3.6 fill="${on}"/><circle cx=${x+6} cy=46 r=3.6 fill="${on}"/>`;x+=14;continue}
+  const lit=CH[ch]||'';for(const s of 'abcdefg')o+=`<polygon points="${P[s]}" transform="translate(${x},0)" fill="${lit.includes(s)?on:off}"/>`;x+=46}
+ const shift=Math.max(0,W-x);
+ return `<svg viewBox="0 0 ${W+8} 70" preserveAspectRatio="xMidYMid meet" ${glow(on)}><g transform="translate(${shift+8},0) skewX(-6)">${o}</g></svg>`}
+const num=c=>c==null?'---.-':conv(c).toFixed(1).padStart(5,' ');
+
+/* ---------- brass pressure gauge: needle + reading ---------- */
+const GLO=()=>F()?32:0,GHI=()=>F()?230:110;
+function gauge(c){const d=c==null?null:conv(c),fr=d==null?0:Math.max(0,Math.min(1,(d-GLO())/(GHI()-GLO()))),cx=100,cy=100;let h='';
+ for(let i=0;i<=20;i++){const major=i%2==0;h+=`<line x1=100 y1=${cy-72} x2=100 y2=${cy-(major?82:77)} stroke=${i>=18?'#a01010':'#3a2408'} stroke-width=${major?3:1.6} transform="rotate(${-135+13.5*i} 100 100)" />`}
+ return `<svg viewBox="0 0 200 200"><defs><linearGradient id=bg1 x1=0 x2=1 y1=0 y2=1><stop offset=0 stop-color=#fff0b0 /><stop offset=.45 stop-color=#d4a437 /><stop offset=1 stop-color=#7a5712 /></linearGradient>
+  <radialGradient id=fc1 cx=.5 cy=.4 r=.7><stop offset=0 stop-color=#fff7de /><stop offset=1 stop-color=#e0c689 /></radialGradient></defs>
+  <circle cx=100 cy=100 r=97 fill=url(#bg1) stroke=#4a3208 stroke-width=2 /><circle cx=100 cy=100 r=86 fill=url(#fc1) stroke=#4a3208 stroke-width=2 />${h}
+  <text x=100 y=140 text-anchor=middle font-size=${d==null?36:40} font-weight=700 font-family="Georgia,serif" fill=#2a1704>${d==null?'--':d.toFixed(1)}</text>
+  <text x=100 y=162 text-anchor=middle font-size=17 fill=#4a3208 font-family="Georgia,serif">${U()}</text>
+  <g transform="rotate(${-135+270*fr} 100 100)"><polygon points="97,112 100,${cy-70} 103,112" fill=#b01c1c stroke=#4a0c0c stroke-width=1 /></g>
+  <circle cx=100 cy=100 r=9 fill=url(#bg1) stroke=#4a3208 stroke-width=1.5 /></svg>`}
+
+/* what each vessel shows as its set point: [text, label] */
+function setpt(n){const k=S.kettles,x=k[n];
+ if(n=='mash')return k.hlt.mode=='herms'?[num(k.hlt.setpoint),'SET POINT '+U()]:[' OFF','SET POINT'];
+ if(x.mode=='pid')return [num(x.setpoint),'SET POINT '+U()];
+ if(x.mode=='herms')return [num(x.hlt_sp??x.setpoint),'SET POINT '+U()];
+ if(x.mode=='manual')return [String(Math.round(x.output)).padStart(4,' '),'POWER %'];
+ if(x.mode=='autotune')return ['tUnE','AUTO-TUNE'];
+ return [' OFF','SET POINT']}
+
+const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s%60).padStart(2,'0')};
+function drawStep(){const q=S.seq,tm=$('tm');
+ if(!q||!q.running){$('sl').textContent='BREW DAY';$('sn').textContent=q&&q.finished?'Complete':'Idle';tm.innerHTML=led('--:--',COL.dim);return}
+ const s=q.step,t=num(s.temp).trim()+U();
+ const ph={heating:s.type=='heat'?'Heating water':s.type=='boil'?'Heating to boil':s.type=='whirlpool'?'Reaching hold '+t:'Ramping to '+t,timing:'Timer running',waiting:'Waiting for you',ready:'At temperature - holding'}[q.phase];
+ $('sl').textContent='STEP '+(q.idx+1)+'/'+q.n+' \u00b7 '+ph.toUpperCase();$('sn').textContent=s.label;
+ if(['mash','boil','whirlpool'].includes(s.type)){const str=mmss(q.remaining);tm.innerHTML=led(str,q.phase=='timing'?COL.tm:COL.dim,str.length>5?258:198)}
+ else tm.innerHTML=`<div class=txt>${(s.type=='wait'||s.type=='log')?'WAITING':q.phase=='ready'?'READY':'HEATING'}</div>`}
+
+const TC={red:'#ff3b30',green:'#34c759',black:'#2b2b2b',purple:'#af52de',orange:'#ff9500',blue:'#0a84ff',yellow:'#ffd60a',pink:'#ff6fa5'};
+const tmp=f=>F()?f.toFixed(1)+'°F':((f-32)*5/9).toFixed(1)+'°C';
+function drawTilts(){const t=(S.tilts||[]).filter(x=>x.sg!=null&&x.age!=null&&x.age<1800);   // only Tilts heard in the last 30 min
+ $('tl').style.display=t.length?'flex':'none';
+ $('tl').innerHTML=t.map(x=>`<div class="ti pn"><span class=nm><span class=dot style="background:${TC[x.color]||'#888'}"></span><span>${esc(x.name)}</span></span>${led(x.sg.toFixed(3),COL.tm)}${t.length<=2?`<span class=tp>${tmp(x.temp_f)}</span>`:''}</div>`).join('')}
+function draw(){drawStep();drawTilts();const k=S.kettles;
+ $('chl').innerHTML=`<span>${esc(names.chiller)}</span>${led(num(k.chiller&&k.chiller.pv),COL.ch)}`;
+ $('m').innerHTML=['boil','mash','hlt'].map(n=>{const[s,lab]=setpt(n);
+  return`<div class="t pn"><div class=n>${esc(names[n])}</div><div class=gw>${gauge(k[n].pv)}</div>
+  <div class=sl>${lab}</div><div class=win>${led(s,COL.sv)}</div>
+  ${k[n].has_heater?`<div class=bar><i style="width:${k[n].output}%"></i></div>`:'<div class=bar style="visibility:hidden"></div>'}</div>`}).join('');
+ const f=Object.entries(k).filter(([n,x])=>x.fault).map(([n,x])=>names[n]+': '+x.fault);
+ $('alert').style.display=f.length?'block':'none';$('alert').textContent='FAULT - '+f.join(' | ')}
+async function tick(){
+ try{S=await(await fetch('/api/state')).json();fails=0;draw()}
+ catch(e){if(++fails>3){$('alert').style.display='block';$('alert').textContent='No connection to controller'}}
+ $('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+(async()=>{try{cfg=await(await fetch('/api/config')).json();$('name').textContent='\u{1F37A} '+(cfg.name||'Brew House')}catch(e){}
+ tick();setInterval(tick,1000)})();
+</script>

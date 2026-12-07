@@ -1,0 +1,6 @@
+flask
+gpiozero
+lgpio
+python-docx
+matplotlib
+bleak

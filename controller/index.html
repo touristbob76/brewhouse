@@ -1,0 +1,305 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Brew House</title>
+<style>
+:root{--bg:#07100b;--card:#122019;--line:#24402f;--fg:#f1f7f3;--mut:#8fa598;--acc:#5ee62c;--org:#ff9a2e;--trk:#1d3a27}
+body.light{--bg:#eef3ef;--card:#fff;--line:#cfdcd3;--fg:#14211a;--mut:#5d7066;--trk:#dbe8df}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(1100px 520px at 15% -10%,#12301d 0,transparent 60%),var(--bg);color:var(--fg);font:clamp(14px,.85vw,19px) system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:6px;align-items:center;padding:6px 12px;height:46px;flex:none}header h1{flex:1;font-size:17px;margin:0}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 10px 8px}
+#top{flex:1;min-height:0;display:flex;gap:8px}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 100%,#2a4a35 18%),var(--card));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:0}
+.logo{display:inline-block;width:22px;height:22px;border-radius:6px;background:var(--acc);vertical-align:-4px;margin-right:8px}
+.ttl{font-weight:600;font-size:1.05em;display:flex;align-items:center;gap:8px;flex:none}.ttl:before{content:'';width:20px;height:20px;border-radius:5px;background:var(--acc)}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;min-height:0}
+.vc{background:#0006;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;padding:6px 8px;min-height:0;min-width:0}body.light .vc{background:#0000000a}
+.vh{display:flex;justify-content:space-between;width:100%;gap:6px;font-weight:600}.vh span:last-child{color:var(--acc);font-weight:700}
+.vc svg{flex:1;min-height:0;width:100%}.vc svg.dial{max-height:100%}.sw{transform-box:view-box;transform-origin:100px 100px;animation:swp .9s ease-out forwards;transform:rotate(var(--to))}@keyframes swp{from{transform:rotate(var(--from))}to{transform:rotate(var(--to))}}.lg{font-size:.8em;color:var(--mut);display:flex;gap:12px;align-items:center}.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.hb{width:100%;height:6px;border-radius:3px;background:var(--trk);margin:5px 0 2px;overflow:hidden}.hb>i{display:block;height:100%;background:var(--org)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:none}
+.kpi{display:flex;align-items:center;gap:10px;background:#0006;border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}body.light .kpi{background:#0000000a}
+.kpi .kl{color:var(--mut);font-size:.85em}.kpi b{font-size:1.3em}.kpi .pd{width:12px;height:12px;border-radius:50%;background:#46564b;flex:none}.kpi .pd.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+#pDiagram{flex:13;display:flex;flex-direction:column;gap:8px;min-width:0}
+#pTimers{flex:7;overflow:auto;min-width:270px}
+#pControls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+button,input,select{font-size:.93em;padding:4px 10px;margin:1px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button{cursor:pointer}button.pri{background:var(--acc);color:#04140a;border:0;font-weight:600}button.on{outline:2px solid var(--acc)}
+input[type=number]{width:70px}input[type=range]{width:100%;padding:0;margin:2px 0}input[type=color]{padding:0;height:28px}
+.big{font-size:28px;font-weight:700}.mut{color:var(--mut)}.fault{background:#b00020;color:#fff;padding:4px 8px;border-radius:7px;margin:3px 0}
+.hop{display:flex;justify-content:space-between;align-items:center;padding:3px 8px;border-radius:7px;margin:2px 0;background:#0004}
+.due{animation:fl 1s infinite}@keyframes fl{50%{background:var(--org);color:#000}}
+svg text{fill:var(--fg);font-family:system-ui}.pipe{stroke:#a3aebf;fill:none;stroke-width:5}
+.flow{stroke:var(--acc);stroke-dasharray:10 10;animation:fw .6s linear infinite}@keyframes fw{to{stroke-dashoffset:-20}}
+dialog{background:var(--card);color:var(--fg);border:0;border-radius:12px;max-width:700px;width:94%;max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000a}a{color:var(--acc)}fieldset{border:1px solid var(--line);border-radius:8px;margin:6px 0}label{display:inline-block;margin:2px 8px 2px 0}
+.row{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.timer{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+</style>
+<header><h1 id=title></h1><button onclick=openRecipe()>Recipe / Mash</button><button onclick=openLogs()>Logs</button><button onclick=openSettings()>Settings</button></header>
+<main><div id=top><div class=card id=pDiagram><div class=ttl>Brew process</div><div class=vs id=vs></div><div class=kp id=kp></div></div><div class=card id=pTimers></div></div>
+<div id=pControls></div></main>
+
+<dialog id=dRecipe><h2>Recipe &amp; schedule</h2><div id=rBody></div>
+<div class=row><button class=pri onclick=saveRecipe()>Save</button><button onclick=dRecipe.close()>Close</button></div></dialog>
+<dialog id=dFinish><h2>Brew day finished - record results</h2><div class=mut>This closes the brew day and saves the brew log.</div>
+<fieldset><legend>Results</legend><label>Volume into fermenter <input type=number step=0.01 id=f_vol> <select id=f_vu><option value=gal>gal<option value=L>L</select></label><br>
+<label>Starting gravity (SG) <input type=number step=0.001 id=f_og placeholder="1.050"></label> <button id=f_tilt style="display:none" onclick="readTilt()">Read from Tilt</button><br>
+<label>Notes <input id=f_notes size=34 placeholder="optional"></label></fieldset>
+<div class=row><button class=pri onclick=finishBrew()>Finish &amp; save log</button><button onclick="finishBrew(true)">Skip (no data)</button><button onclick=dFinish.close()>Later</button></div></dialog>
+<dialog id=dLogs><h2>Brew logs</h2><div id=lBody></div><div class=row><button onclick=dLogs.close()>Close</button></div></dialog>
+<dialog id=dCal><h2>Calibrate temperature probes</h2><div id=cBody></div><div class=row><button onclick=dCal.close()>Close</button></div></dialog>
+<dialog id=dSet><h2>Settings</h2><div id=sBody></div>
+<div class=row><button class=pri onclick=saveSettings()>Save &amp; apply</button><button onclick=dSet.close()>Close</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+const EVENTS={hop:'Hop addition due',error:'Error / fault',step_end:'Step finished',temp_reached:'Target temp reached',brew_done:'Brew day complete'};
+const FREQ={hop:880,error:220,step_end:660,temp_reached:760,brew_done:520};
+let cfg={},S=null,sounds=[],prev={},prefs=Object.assign({theme:'dark',accent:'#5ee62c',names:{hlt:'HLT',mash:'Mash Tun',boil:'Boil Kettle',chiller:'Chiller'},show:{pDiagram:1,pTimers:1,pControls:1}},JSON.parse(localStorage.prefs||'{}'));if(prefs.accent=='#ffb62e')prefs.accent='#5ee62c';
+const F=()=>cfg.unit!='C',disp=c=>c==null?'--':(F()?c*9/5+32:c).toFixed(1),toC=v=>F()?(v-32)*5/9:+v,deg=()=>F()?'&deg;F':'&deg;C';
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s%60).padStart(2,'0')};
+function applyPrefs(){document.body.classList.toggle('light',prefs.theme=='light');document.documentElement.style.setProperty('--acc',prefs.accent);
+ for(const[k,v]of Object.entries(prefs.show))$(k).style.display=v?'':'none';localStorage.prefs=JSON.stringify(prefs);setTitle()}
+function setTitle(){const n=cfg.name||'Brew House';document.title=n;$('title').innerHTML='<span class=logo></span>'+n.replace(/</g,'&lt;')+(S?.sim?' <span class=mut>(simulation)</span>':'')}
+
+/* ---------- sounds ---------- */
+function beep(ev){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=FREQ[ev]||800;o.start();o.stop(a.currentTime+.4)}catch(e){}}
+function play(ev){const f=(cfg.sounds||{})[ev];if(f)new Audio('/sounds/'+encodeURIComponent(f)).play().catch(()=>beep(ev));else beep(ev)}
+function events(){const q=S.seq,p=prev;
+ const faults=Object.values(S.kettles).filter(k=>k.fault).length;if(faults>(p.faults||0))play('error');
+ let due=0;
+ if(q.running){due=(q.hops||[]).filter(h=>h.status=='due').length;
+  if(p.running){if(q.idx!==p.idx)play('step_end');else if(p.phase=='heating'&&(q.phase=='timing'||q.phase=='ready'))play('temp_reached')}
+  if(due>(p.due||0))play('hop')}
+ else if(p.running&&q.finished)play('brew_done');
+ prev={running:q.running,idx:q.idx,phase:q.phase,faults,due}}
+
+/* set point text for a vessel: {t:'152.0°F', sub:'mode text'} */
+function setpt(n){const k=S.kettles,x=k[n],u=F()?'°F':'°C';
+ if(n=='mash')return k.hlt.mode=='herms'?disp(k.hlt.setpoint)+u:'--';
+ if(x.mode=='pid')return disp(x.setpoint)+u;
+ if(x.mode=='herms')return disp(x.hlt_sp??x.setpoint)+u;
+ if(x.mode=='manual')return 'Manual '+x.output+'%';
+ if(x.mode=='autotune')return 'Auto-tune';
+ return x.mode=='off'?'--':x.mode}
+
+/* active-step timer / status for a vessel */
+function vt(n){const q=S.seq;if(!q.running)return '';const s=q.step,t=s.type;
+ if(t=='heat'&&n!='mash')return q.phase=='ready'?'At temp \u2713':'Heating\u2026';
+ if(t=='mash'&&n=='mash')return q.phase=='timing'?mmss(q.remaining):'Ramping\u2026';
+ if(t=='boil'&&n=='boil')return q.phase=='timing'?mmss(q.remaining):'Heating to boil';
+ if(t=='whirlpool'&&n=='boil')return q.phase=='timing'?mmss(q.remaining):'Reaching hold';
+ return ''}
+
+/* ---------- vessel gauges + indicators ---------- */
+const arcPt=(f,r)=>{const a=(210-240*f)*Math.PI/180;return[100+r*Math.cos(a),104-r*Math.sin(a)]};
+const arc=(f0,f1,r)=>{if(f1-f0<.003)return'';const[a,b]=arcPt(f0,r),[c,d]=arcPt(f1,r);return`M${a} ${b}A${r} ${r} 0 ${f1-f0>.5?1:0} 1 ${c} ${d}`};
+function spNum(n){const k=S.kettles,x=k[n];if(n=='mash')return k.hlt.mode=='herms'?k.hlt.setpoint:null;
+ return x.mode=='pid'?x.setpoint:x.mode=='herms'?(x.hlt_sp??x.setpoint):null}
+/* ---------- round dial: 270 degree sweep, one common scale for every vessel ---------- */
+const DIAL_ID=[],dialPrev={};
+const dialScale=()=>F()?{lo:60,hi:240,maj:20,min:10}:{lo:20,hi:120,maj:20,min:5};
+const dPt=(f,r)=>{const a=(225-270*f)*Math.PI/180;return[+(100+r*Math.cos(a)).toFixed(2),+(100-r*Math.sin(a)).toFixed(2)]};
+const dArc=(f0,f1,r)=>{if(f1-f0<.004)return'';const[a,b]=dPt(f0,r),[c,d]=dPt(f1,r);return`M${a} ${b}A${r} ${r} 0 ${f1-f0>.5?1:0} 1 ${c} ${d}`};
+function dialFace(){const S_=dialScale(),key=F()?'F':'C';if(dialFace.k==key)return dialFace.h;
+ let t='';for(let v=S_.lo;v<=S_.hi+1e-6;v+=S_.min){const f=(v-S_.lo)/(S_.hi-S_.lo),M=Math.abs((v-S_.lo)%S_.maj)<1e-6,[x1,y1]=dPt(f,M?70:74),[x2,y2]=dPt(f,80);
+  t+=`<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="${M?'var(--fg)':'var(--mut)'}" stroke-width="${M?2.2:1}" />`;
+  if(M){const[lx,ly]=dPt(f,57);t+=`<text x=${lx} y=${ly} text-anchor=middle dominant-baseline=central font-size=12 font-weight=600 style="fill:var(--fg)">${v}</text>`}}
+ dialFace.k=key;return dialFace.h=t}
+function dial(n,pv,sp,spTxt){const S_=dialScale(),u=F()?'°F':'°C',cv=v=>v==null?null:(F()?v*9/5+32:v),
+  fr=v=>v==null?0:Math.max(0,Math.min(1,(cv(v)-S_.lo)/(S_.hi-S_.lo))),fp=fr(pv),fs=fr(sp),
+  rp=-135+270*fp,rs=-135+270*fs,pp=dialPrev[n]||{p:rp,s:rs};dialPrev[n]={p:rp,s:rs};
+  const spin=(from,to)=>`style="--from:${from}deg;--to:${to}deg"`;
+  return`<svg class=dial viewBox="0 0 200 200">
+  <defs><radialGradient id=bz${n} cx=.35 cy=.3 r=.9><stop offset=0 stop-color="#5b6b62"/><stop offset=.55 stop-color="#26332c"/><stop offset=1 stop-color="#0d1510"/></radialGradient></defs>
+  <circle cx=100 cy=100 r=98 fill="url(#bz${n})" stroke="var(--line)" stroke-width=1.5 /><circle cx=100 cy=100 r=89 fill="#07100b" stroke="#000" stroke-width=1.5 />
+  <path d="${dArc(0,1,85)}" fill=none stroke="var(--trk)" stroke-width=4 stroke-linecap=round />
+  <path d="${dArc(0,fp,85)}" fill=none stroke="var(--acc)" stroke-width=4 stroke-linecap=round />
+  ${dialFace()}
+  ${sp==null?'':`<g class=sw ${spin(pp.s,rs)}><polygon points="100,12 94,0 106,0" transform="translate(0 4)" fill="var(--org)" stroke="#000" stroke-width=.6 /></g>`}
+  <g class=sw ${spin(pp.p,rp)}><polygon points="100,26 96.5,104 103.5,104" fill="#ff7a1a"/><polygon points="96.5,104 103.5,104 102,118 98,118" fill="#c25a10"/></g>
+  <circle cx=100 cy=100 r=8 fill="#2b3a31" stroke="#6f8176" stroke-width=1.5 /><circle cx=100 cy=100 r=3 fill="#0b130e" />
+  <rect x=72 y=124 width=56 height=26 rx=4 fill="#0a1c10" stroke="#3b5646" stroke-width=1.5 />
+  <text x=100 y=137.5 text-anchor=middle dominant-baseline=central font-size=17 font-weight=700 font-family="ui-monospace,Menlo,Consolas,monospace" style="fill:var(--acc)">${pv==null?'--':disp(pv)}</text>
+  <text x=100 y=168 text-anchor=middle font-size=${sp==null?12:14} font-weight=${sp==null?400:700} style="fill:${sp==null?'var(--mut)':'var(--org)'}">${sp==null?esc(spTxt):'SET '+disp(sp)+u}</text></svg>`}
+function drawSvg(){const k=S.kettles,p=S.pumps,q=S.seq,u=F()?'°F':'°C';
+ const G=n=>{const x=k[n],o=x.output||0,sp=spNum(n);
+  return`<div class=vc><div class=vh><span>${esc(prefs.names[n])}</span><span>${esc(vt(n))}</span></div>
+  ${dial(n,x.pv,sp,setpt(n))}
+  <div class=lg><span><i style="background:var(--acc)"></i>Current</span><span><i style="background:var(--org)"></i>Set point</span></div>
+  ${x.has_heater?`<div class=hb><i style="width:${o}%"></i></div><div class=mut style="font-size:.8em">Heater ${o}%${x.mode!='off'?' · '+x.mode:''}</div>`:'<div class=mut style="font-size:.8em;margin-top:7px">Heat: HERMS coil</div>'}</div>`};
+ /* mash pump feeds: mash tun (mash step, or HERMS idle) or boil kettle (heat water / whirlpool) */
+ const t=q.running?q.step.type:null,herms=k.hlt.mode=='herms';
+ const mashLoop=p.mash&&(t=='mash'||(t!='heat'&&t!='whirlpool'&&herms));
+ const P=(id,l,sub)=>`<div class=kpi style="cursor:pointer" onclick="pump('${id}')"><i class="pd ${p[id]?'on':''}"></i><div><div class=kl>${l}</div><b>${p[id]?'ON':'OFF'}</b> <span class=mut>${p[id]?sub:''}</span></div></div>`;
+ $('vs').innerHTML=G('boil')+G('mash')+G('hlt');
+ $('kp').innerHTML=`<div class=kpi><div><div class=kl>${esc((prefs.names.chiller||'Chiller'))}</div><b>${disp(k.chiller?.pv)}${k.chiller?.pv!=null?u:''}</b></div></div>
+ ${P('mash','Mash pump',mashLoop?'mash tun loop':'boil kettle loop')}${P('water','Water pump','HLT loop')}
+ <div class=kpi><div><div class=kl>Heaters</div><b>HLT ${k.hlt.output||0}%</b> <span class=mut>Boil ${k.boil.output||0}%</span></div></div>`}
+
+/* ---------- timers ---------- */
+function drawTimers(){const q=S.seq,k=S.kettles,u=deg();let h='<div class=row><b style="flex:1">Brew day</b>';
+ h+=q.running?`${q.step.type=='log'?'':`<button onclick="api('seq/skip')">Next step &#9197;</button>`}<button onclick="if(confirm('Stop brew and turn everything off?'))api('seq/stop')">Stop</button>`:`<button class=pri onclick="if(confirm('Start brew schedule?'))api('seq/start')">&#9654; Start brew day</button>`;
+ h+='</div>';
+ if(!q.running)h+=`<div class=mut>${q.finished?'Brew day complete.':'Idle.'} Edit the schedule under Recipe / Mash, or control vessels manually.</div>`;
+ else{const s=q.step,t=disp(s.temp)+u;
+  const ph={heating:s.type=='heat'?'Heating water':s.type=='boil'?'Heating to boil':s.type=='whirlpool'?'Reaching hold temp '+t:'Ramping to '+t,timing:'Timer running',waiting:'Waiting for you',ready:'At temperature - holding'}[q.phase];
+  h+=`<div class=mut>Step ${q.idx+1}/${q.n} &middot; ${ph}</div><b>${s.label}</b>`;
+  if(s.type=='heat'){const row=(l,n,tt)=>`<div>${l}: <b>${disp(k[n].pv)}</b> / ${disp(tt)}${u} ${k[n].pv!=null&&Math.abs(k[n].pv-tt)<=1?'&#10003;':''}</div>`;
+   h+=row('Boil kettle (strike water)','boil',s.boil)+row('HLT','hlt',s.hlt)+`<div class=mut>Holding until you move on.</div><button class="${q.phase=='ready'?'pri':''}" onclick="api('seq/skip')">${s.btn}</button>`}
+  else if(s.type=='log')h+=`<div class=mut>Brew day done. Enter the volume into the fermenter and starting gravity to save the log.</div><div><button class=pri onclick=openFinish()>Enter brew results</button></div>`;
+  else if(s.type=='wait')h+=`<div><button class=pri onclick="api('seq/skip')">${s.btn}</button></div>`;
+  else h+=`<div class=timer>${mmss(q.remaining)}</div>`;
+  if(s.type=='whirlpool'&&s.temp)h+=`<div>Holding <b>${t}</b>, mash pump running</div>`;
+  if(s.type=='boil'){h+=`<div>Boil power: <b>${q.power}%</b></div><input type=range min=0 max=100 step=5 value=${q.power} oninput="this.previousElementSibling.lastChild.textContent=this.value+'%'" onchange="api('seq/power',{value:this.value})">`;
+   q.hops.forEach(x=>h+=`<div class="hop ${x.status=='due'?'due':''}"><span>&#127807; ${x.name} (${x.min} min)</span><span>${x.status=='done'?'&#10003; added':x.left==null?'waiting for boil':x.status=='due'?'ADD NOW <button onclick="api(\'seq/ack\',{i:'+x.i+'})">Added</button>':mmss(x.left)}</span></div>`)}}
+ if(q.running){const timed=['mash','boil','whirlpool'].includes(q.step.type);
+  const left=(timed?q.remaining:0)+q.steps.slice(q.idx+1).reduce((a,x)=>a+(x.min||0)*60,0);
+  h+=`<div class=mut style="margin-top:6px">Timed steps left: <b>${mmss(left)}</b> (excludes ramp &amp; transfer time)</div><div style="font-size:.93em">`+
+  q.steps.map((x,i)=>`<div style="display:flex;gap:6px;opacity:${i<q.idx?.5:1};${i==q.idx?'color:var(--acc);font-weight:600':''}"><span>${i<q.idx?'&#10003;':i==q.idx?'&#9654;':'&#9675;'}</span><span>${x.label}</span><span class=mut style="margin-left:auto">${x.min?x.min+' min'+(x.temp?' @ '+disp(x.temp)+u:''):x.type=='heat'?disp(x.boil)+' / '+disp(x.hlt)+u:'on your signal'}</span></div>`).join('')+'</div>'}
+ $('pTimers').innerHTML=h}
+
+/* ---------- vessel controls (built once) ---------- */
+function buildControls(){let h='';
+ for(const n of['boil','mash','hlt']){
+  h+=`<div class=card><div class=row><b>${prefs.names[n]}</b><span class=mut id=m_${n} style="flex:1"></span><span class=big id=t_${n}></span></div><div id=f_${n}></div>
+  <div class=row>Target <input type=number step=0.5 id=sp_${n}>${deg()}<button class=pri onclick="setT('${n}')">${n=='mash'?'Hold mash':'Hold'}</button>
+  ${n!='mash'?`<button onclick="api('${n}/mode',{mode:'autotune',setpoint:toC(+sp_${n}.value)})">Auto-tune</button><button onclick="api('${n}/mode',{mode:'off'})">OFF</button>`:''}</div>
+  ${n=='boil'?`<div class=row style="flex-wrap:nowrap">Power <b id=pw_boil>0%</b><input type=range id=sl_boil min=0 max=100 step=5 value=0 oninput="pw_boil.textContent=this.value+'%'" onchange="api('boil/mode',{mode:'manual',manual:+this.value})"></div>`:''}
+  ${n=='mash'?`<div class=mut>Heated by the HLT through the HERMS coil.</div>`:''}</div>`}
+ $('pControls').innerHTML=h}
+function setT(n,direct){const v=toC(+$('sp_'+n).value);
+ if(n=='mash'){api('hlt/mode',{mode:'herms',setpoint:v});api('pump/water',{on:true});api('pump/mash',{on:true})}else api(n+'/mode',{mode:'pid',setpoint:v})}
+function pump(n){api('pump/'+n,{on:!S.pumps[n]})}
+function updControls(){const k=S.kettles;if(!$('t_hlt'))return;
+ for(const n of['boil','mash','hlt']){const x=k[n];$('t_'+n).innerHTML=disp(x.pv)+deg();$('m_'+n).textContent=(x.has_heater?`${x.mode} ${x.output}% · `:'')+'set '+setpt(n);
+  $('f_'+n).innerHTML=x.fault?`<div class=fault>FAULT: ${x.fault} <button onclick="api('clear')">Clear</button></div>`:x.note?`<div class=mut>${x.note}</div>`:'';
+  if(n=='boil'&&x.mode=='manual'&&document.activeElement!=sl_boil){sl_boil.value=x.output;pw_boil.textContent=x.output+'%'}}}
+
+async function tick(){try{S=await(await fetch('/api/state')).json()}catch(e){return}
+ setTitle();drawSvg();drawTimers();updControls();events();checkFinish();if(dCal.open)updCal();updTilts()}
+let finishShown=false;
+function brewTilt(){const c=S&&S.seq&&S.seq.tilt;return c?(S.tilts||[]).find(t=>t.color==c&&t.sg!=null):null}
+function readTilt(){const t=brewTilt();if(t)$('f_og').value=t.sg.toFixed(3)}
+function openFinish(){$('f_vu').value=F()?'gal':'L';const t=brewTilt();$('f_tilt').style.display=t?'':'none';if(t)$('f_tilt').textContent='Read from Tilt ('+t.sg.toFixed(3)+')';dFinish.showModal()}
+function checkFinish(){const q=S.seq;if(q.running&&q.step.type=='log'){if(!finishShown&&!document.querySelector('dialog[open]')){finishShown=true;openFinish()}}else finishShown=false}
+async function finishBrew(skip){await api('seq/finish',skip?{}:{volume:$('f_vol').value,vunit:$('f_vu').value,og:$('f_og').value,notes:$('f_notes').value});dFinish.close();$('f_vol').value=$('f_og').value=$('f_notes').value=''}
+/* ---------- probe calibration ---------- */
+const TILT_COLORS=['red','green','black','purple','orange','blue','yellow','pink'];
+let tiltData=null;
+async function updTilts(){if(!dSet.open||!$('tl_det'))return;try{tiltData=await(await fetch('/api/tilts')).json()}catch(e){return}
+ $('tl_status').textContent='Bluetooth: '+tiltData.status;
+ for(let i=0;i<4;i++){const c=$('s_tc_'+i).value,d=tiltData.detected.find(x=>x.color==c);$('tl_r_'+i).textContent=c?(d?`raw ${d.sg.toFixed(3)} \u00b7 ${tempDisp(d.temp_f)} \u00b7 ${Math.round(d.age)}s ago`:'not heard yet'):''}
+ $('tl_det').textContent='Heard nearby: '+(tiltData.detected.length?tiltData.detected.map(d=>d.color+' '+d.sg.toFixed(3)).join(', '):'none')}
+function tiltWater(i){const c=$('s_tc_'+i).value,d=((tiltData||{}).detected||[]).find(x=>x.color==c);if(!d){alert('Choose the color and wait until its reading shows up.');return}$('s_to_'+i).value=(1-d.sg).toFixed(4)}
+const CAL_N=['hlt','mash','boil','chiller'];
+async function openCal(){cfg=await(await fetch('/api/config')).json();renderCal();dCal.showModal()}
+function renderCal(){$('cBody').innerHTML=`<div class=mut>Put the probe and a trusted thermometer in the same water, wait for the reading to settle, type the true temperature and click <b>Match reference</b> (fixes a constant error).
+ For the best accuracy use <b>two points</b>: capture point 1 in a stirred ice-water slurry (32&deg;F / 0&deg;C), then point 2 in boiling water (about 212&deg;F at sea level, lower at altitude; use your local boiling point). Each point needs the reading to be steady.</div>
+ <div class=mut style="margin-top:6px"><b>Slow to follow the real temperature?</b> A probe in a thermowell lags behind while the liquid is heating. Set its <b>Response lag</b> (typically 15&ndash;60 s) and the controller adds the lag back, so the reading tracks the liquid. Use <b>Measure lag</b> to find the value: put the probe in a cool bath, click Measure, move it into a bath at least 15&deg;F (8&deg;C) warmer, and click Finish when the reading stops rising. A dab of thermal paste or oil in the thermowell also cuts the lag a lot. Re-run auto-tune after changing it.</div>`+
+ CAL_N.map(n=>`<fieldset><legend>${esc(prefs.names[n]||n)}</legend>
+ <div>Reading <b id=cr_${n}>--</b> &rarr; corrected <b id=cc_${n}>--</b>${deg()} <span class=mut id=ci_${n}></span></div>
+ <div class=row>Reference <input type=number step=0.1 id=cf_${n}>${deg()} <button class=pri onclick="calDo('${n}','offset')">Match reference</button>
+ <button id=cp_${n} onclick="calDo('${n}','point')">Capture point 1</button> <button onclick="calDo('${n}','reset')">Reset</button></div><div class=mut id=cm_${n}></div>
+ <div class=row style="margin-top:4px">Response lag <input type=number min=0 max=300 step=1 id=cl_${n} value=${((cfg.calibration||{})[n]||{}).lag_s||0}> s
+ <span id=lb_${n}><button onclick="lagAct('${n}','set')">Set</button> <button onclick="lagAct('${n}','start')">Measure lag...</button></span>
+ <span id=lf_${n} style="display:none"><button class=pri onclick="lagAct('${n}','finish')">Finish</button> <button onclick="lagAct('${n}','cancel')">Cancel</button></span></div><div class=mut id=lm_${n}></div></fieldset>`).join('');updCal()}
+async function lagAct(n,action){const r=await(await api('lag',{probe:n,action,value:$('cl_'+n).value})).json();
+ $('lm_'+n).textContent=(r.ok?'\u2713 ':'')+r.msg;cfg=await(await fetch('/api/config')).json();$('cl_'+n).value=((cfg.calibration||{})[n]||{}).lag_s||0;updCal()}
+function calInfo(n){const c=(cfg.calibration||{})[n]||{offset:0,gain:1},o=F()?c.offset*9/5:c.offset;return `correction ${o>=0?'+':''}${o.toFixed(2)}${F()?'°F':'°C'}, gain ${(+c.gain).toFixed(4)}${c.lag_s>0?`, lag comp ${c.lag_s}s`:''}`}
+function updCal(){if(!S||!$('cr_hlt'))return;for(const n of CAL_N){const k=S.kettles[n];$('cr_'+n).textContent=disp(k.raw);$('cc_'+n).textContent=disp(k.pv);$('ci_'+n).textContent=calInfo(n);$('cp_'+n).textContent=k.cal_pending?'Capture point 2':'Capture point 1';$('lb_'+n).style.display=k.measuring_lag?'none':'';$('lf_'+n).style.display=k.measuring_lag?'':'none'}}
+async function calDo(n,action){const v=$('cf_'+n).value;if(action!='reset'&&v===''){$('cm_'+n).textContent='Enter the reference temperature first.';return}
+ const r=await(await api('calibrate',{probe:n,action,reference:action=='reset'?0:toC(+v)})).json();
+ $('cm_'+n).textContent=(r.ok?'\u2713 ':'')+r.msg;cfg=await(await fetch('/api/config')).json();updCal()}
+
+/* ---------- logs ---------- */
+async function openLogs(){cfg=await(await fetch('/api/config')).json();await renderLogs();dLogs.showModal()}
+const tempDisp=f=>f==null?'--':F()?f.toFixed(1)+'°F':((f-32)*5/9).toFixed(1)+'°C';
+async function fermAct(color,act){await api('ferment/'+color+'/'+act);setTimeout(renderLogs,1500)}
+async function renderLogs(){const L=await(await fetch('/api/logs')).json(),g=cfg.gdrive||{},FM=await(await fetch('/api/ferment')).json();
+ const fm=FM.length?`<fieldset><legend>Fermentation logging</legend>`+FM.map(f=>`<div style="margin:4px 0"><b>${esc(f.name)}</b> <span class=mut>${esc(f.tilt_name)} Tilt &middot; ${f.readings} readings &middot; ${f.sg!=null?f.sg.toFixed(3):'--'} SG &middot; ${tempDisp(f.temp_f)}${f.done?' &middot; <b>gravity has stopped changing</b>':''}</span>
+ <div class=row><button onclick="fermAct('${f.color}','upload')">Update Google Doc now</button><button onclick="if(confirm('Stop fermentation logging? The final log is saved and uploaded.'))fermAct('${f.color}','stop')">Stop logging</button></div></div>`).join('')+'</fieldset>':'';
+ $('lBody').innerHTML=fm+(L.length?L.map(m=>`<fieldset><b>${esc(m.name)}</b> <span class=mut>${new Date(m.started*1000).toLocaleString()}</span>
+ <div>${esc(m.status)} &middot; brew time ${mmss(m.total_s||0)}${m.volume_l?` &middot; ${(m.volume_l/3.78541).toFixed(2)} gal / ${m.volume_l.toFixed(1)} L`:''}${m.og?` &middot; OG ${m.og.toFixed(3)}`:''}</div>
+ <div class=row>${m.docx?`<a href="/logs/${encodeURIComponent(m.docx)}" download>Download .docx</a>`:`<span class=fault>${esc(m.error||'no document')}</span>`}
+ ${m.uploaded?'<span>&#10003; in Google Drive</span>':(m.docx&&g.remote?`<button onclick="uploadLog('${m.id}',this)">Upload to Drive</button>`:'')} <span class=mut>${esc(m.upload_msg||'')}</span></div></fieldset>`).join(''):'<div class=mut>No logs yet. A log is saved when a brew day finishes or is stopped.</div>')}
+async function uploadLog(id,b){b.disabled=true;b.textContent='Uploading...';await api('logs/'+id+'/upload');renderLogs()}
+
+/* ---------- recipe ---------- */
+let R;
+async function openRecipe(){R=await(await fetch('/api/recipe')).json();renderRecipe();dRecipe.showModal()}
+function renderRecipe(){const u=deg();
+ let h=`<fieldset><legend>Brew</legend><label>Brew name <input size=30 id=r_name value="${esc(R.name)}" onchange="R.name=this.value"></label> <span class=mut>used to name the brew log</span><br>
+ <label>Tilt for fermentation <select onchange="R.tilt=this.value"><option value="">None</option>${((cfg.tilts||{}).slots||[]).filter(s=>s.color).map(s=>`<option value="${s.color}" ${R.tilt==s.color?'selected':''}>${esc(s.name||s.color)} (${s.color})</option>`).join('')}</select></label>
+ <span class=mut>logging starts when the brew day finishes</span></fieldset><fieldset><legend>Heat water</legend><label><input type=checkbox ${R.heat_enabled?'checked':''} onchange="R.heat_enabled=this.checked"> Pre-heat water first</label><br>
+ <label>HLT hold <input type=number step=0.5 value=${disp(R.hlt_temp)} onchange="R.hlt_temp=toC(this.value)">${u}</label>
+ <label>Strike water (boil kettle) <input type=number step=0.5 value=${disp(R.strike_temp)} onchange="R.strike_temp=toC(this.value)">${u}</label>
+ <div class=mut>Both hold temp until you click move on. Boil kettle water is then moved to the mash tun.</div></fieldset>
+ <fieldset><legend>Mash steps (add several for a step mash)</legend>`;
+ R.mash.forEach((m,i)=>h+=`<div class=row><input value="${m.name}" size=14 onchange="R.mash[${i}].name=this.value"><input type=number step=0.5 value=${disp(m.temp)} onchange="R.mash[${i}].temp=toC(this.value)">${u}
+  <input type=number value=${m.min} onchange="R.mash[${i}].min=+this.value"> min <button onclick="R.mash.splice(${i},1);renderRecipe()">&times;</button></div>`);
+ h+=`<button onclick="R.mash.push({name:'Step',temp:${R.mash.at(-1)?.temp||66.7},min:15});renderRecipe()">+ Add step</button></fieldset>
+ <fieldset><legend>Mash out</legend><label><input type=checkbox ${R.mashout?'checked':''} onchange="R.mashout=this.checked"> Ramp to</label>
+ <input type=number step=0.5 value=${disp(R.mashout_temp)} onchange="R.mashout_temp=toC(this.value)">${u} hold <input type=number value=${R.mashout_min} onchange="R.mashout_min=+this.value"> min</fieldset>
+ <fieldset><legend>Boil</legend><label>Length <input type=number value=${R.boil_min} onchange="R.boil_min=+this.value"> min</label>
+ <label>Power <input type=number step=5 min=0 max=100 value=${R.boil_power} onchange="R.boil_power=+this.value"> %</label>
+ <div class=mut>Hop additions (minutes remaining in boil)</div>`;
+ R.hops.forEach((x,i)=>h+=`<div class=row><input value="${x.name}" size=16 onchange="R.hops[${i}].name=this.value"><input type=number value=${x.min} onchange="R.hops[${i}].min=+this.value"> min left <button onclick="R.hops.splice(${i},1);renderRecipe()">&times;</button></div>`);
+ h+=`<button onclick="R.hops.push({name:'Hop',min:10});renderRecipe()">+ Add hop</button></fieldset>
+ <fieldset><legend>Whirlpool</legend><label>Duration <input type=number value=${R.whirlpool_min} onchange="R.whirlpool_min=+this.value"> min (0 = none; uses the mash pump)</label><br>
+ <label>Hold at <input type=number step=0.5 value=${R.whirlpool_temp?disp(R.whirlpool_temp):0} onchange="R.whirlpool_temp=+this.value?toC(this.value):0">${u} (0 = heater off, no hold). Timer starts when wort reaches this temp.</label></fieldset>`;
+ $('rBody').innerHTML=h}
+async function saveRecipe(){R.hops.sort((a,b)=>b.min-a.min);await api('recipe',R);dRecipe.close()}
+
+/* ---------- settings ---------- */
+function renderSounds(){const sel=ev=>`<select onchange="cfg.sounds=cfg.sounds||{};cfg.sounds['${ev}']=this.value"><option value="">(default beep)</option>`+sounds.map(f=>`<option ${(cfg.sounds||{})[ev]==f?'selected':''}>${f}</option>`).join('')+'</select>';
+ $('sndBox').innerHTML=Object.entries(EVENTS).map(([ev,l])=>`<div class=row><span style="width:180px">${l}</span>${sel(ev)}<button onclick="play('${ev}')">&#9654; Test</button></div>`).join('')+
+ `<div class=row>Add sound file (mp3/wav/ogg/m4a): <input type=file id=s_up accept="audio/*"><button onclick=uploadSound()>Upload</button></div>`}
+async function uploadSound(){const f=$('s_up').files[0];if(!f)return;const fd=new FormData();fd.append('file',f);
+ const r=await fetch('/api/sounds',{method:'POST',body:fd});if(!r.ok){alert('Upload failed: '+await r.text());return}
+ sounds=await(await fetch('/api/sounds')).json();renderSounds()}
+async function openSettings(){cfg=await(await fetch('/api/config')).json();sounds=await(await fetch('/api/sounds')).json();const pr=await(await fetch('/api/probes')).json();
+ const opt=cur=>`<option value="">(none)</option>`+pr.map(p=>`<option value="${p.id}" ${p.id==cur?'selected':''}>${p.id}${p.temp!=null?' ('+disp(p.temp)+')':''}</option>`).join('');
+ let h=`<fieldset><legend>Display</legend><label>Brewery name <input id=s_name size=22 value="${(cfg.name||'').replace(/"/g,'&quot;')}"></label><br>
+ <label>Theme <select id=s_theme><option>dark<option ${prefs.theme=='light'?'selected':''}>light</select></label>
+ <label>Accent <input type=color id=s_acc value=${prefs.accent}></label><label>Units <select id=s_unit><option value=F>°F<option value=C ${cfg.unit=='C'?'selected':''}>°C</select></label>
+ <div>${['boil','mash','hlt','chiller'].map(n=>`<label>${n} name <input size=10 id=s_nm_${n} value="${prefs.names[n]||'Chiller'}"></label>`).join('')}</div>
+ <div>${[['pDiagram','Diagram'],['pTimers','Timers'],['pControls','Vessel controls']].map(([k,l])=>`<label><input type=checkbox id=s_sh_${k} ${prefs.show[k]?'checked':''}> ${l}</label>`).join('')} <span class=mut>(this device)</span></div></fieldset>
+ <fieldset><legend>Sounds</legend><div id=sndBox></div><div class=mut>Browsers only play sounds after you've clicked something on the page once.</div></fieldset>
+ <fieldset><legend>Phone notifications (ntfy app)</legend><label>Server <input size=22 id=s_ntfy_srv value="${cfg.ntfy.server}"></label><br>
+ <label>Topic <input size=22 id=s_ntfy_topic value="${cfg.ntfy.topic}"></label> <button onclick="s_ntfy_topic.value='brew-'+crypto.randomUUID().replace(/-/g,'').slice(0,14)">Random</button> <button onclick="api('notify/test')">Send test</button>
+ <div class=mut>Install the free ntfy app on your phone and subscribe to this topic. Keep the topic secret (anyone who knows it can read it). Save &amp; apply before testing; leave empty to turn off.</div></fieldset>
+ <fieldset><legend>Brew log - Google Drive</legend><label>rclone remote <input size=14 id=s_gd_remote value="${esc((cfg.gdrive||{}).remote)}" placeholder="gdrive"></label> <label>Folder <input size=18 id=s_gd_folder value="${esc((cfg.gdrive||{}).folder||'Brew Logs')}"></label>
+ <div class=mut>Finished logs are always saved on the Pi (Logs button). To also send them to Google Drive as a Google Doc, set up rclone on the Pi and enter its remote name here. Leave empty to keep logs on the Pi only.</div></fieldset>
+ <fieldset><legend>Tilt hydrometers (Bluetooth)</legend><div class=mut id=tl_status></div>
+ ${[0,1,2,3].map(i=>{const s=((cfg.tilts||{}).slots||[])[i]||{};return `<div style="margin:5px 0;padding:4px 0;border-top:1px solid #8794a855"><div class=row><b>${i+1}</b>
+  <select id=s_tc_${i}><option value="">(unused)</option>${TILT_COLORS.map(c=>`<option value=${c} ${s.color==c?'selected':''}>${c[0].toUpperCase()+c.slice(1)}</option>`).join('')}</select>
+  <input id=s_tn_${i} size=16 placeholder="name e.g. IPA #1" value="${esc(s.name||'')}"><span class=mut id=tl_r_${i}></span></div>
+  <div class=row style="margin-left:1.4em"><label>SG offset <input type=number step=0.001 id=s_to_${i} value=${s.sg_offset||0}></label><label>Temp offset <input type=number step=0.1 id=s_tt_${i} value=${s.temp_offset||0}>&deg;F</label>
+  <button onclick="tiltWater(${i})">Set water = 1.000</button></div></div>`}).join('')}
+ <div class=mut id=tl_det></div>
+ <label>Log every <input type=number min=1 id=s_fm value=${(cfg.ferment||{}).log_minutes??15}> min</label> <label>Update the Google Doc every <input type=number min=0 id=s_fu value=${(cfg.ferment||{}).upload_hours??12}> h (0 = only when logging stops)</label>
+ <div class=mut>Float each Tilt in plain water, wait for its reading, click Set water, then Save &amp; apply. Choose the Tilt for a brew in the Recipe dialog; logging starts when the brew day finishes and keeps going until you stop it in Logs.</div></fieldset>
+ <fieldset><legend>Temperature probes</legend>${['hlt','mash','boil','chiller'].map(n=>`<label>${n} <select id=s_pr_${n}>${opt(cfg.probes[n])}</select></label>`).join('<br>')}<div style="margin-top:6px"><button onclick=openCal()>Calibrate probes...</button> <span class=mut>fix readings that are off</span></div></fieldset>
+ <fieldset><legend>GPIO pins (BCM numbers)</legend>${[['hlt_heater','HLT heater SSR'],['boil_heater','Boil heater SSR'],['pump_water','Water pump (HLT loop)'],['pump_mash','Mash pump']].map(([k,l])=>`<label>${l} <input type=number id=s_pin_${k} value=${cfg.pins[k]}></label>`+(k.startsWith('pump')?`<label><input type=checkbox id=s_al_${k} ${cfg.active_low[k]?'checked':''}> active-low relay</label>`:'')+'<br>').join('')}</fieldset>
+ <fieldset><legend>Limits &amp; boil</legend>${['hlt','mash','boil'].map(n=>`<label>${n} max <input type=number id=s_mx_${n} value=${disp(cfg.max[n])}></label>`).join('')}
+ <label>Boil detected at <input type=number step=0.5 id=s_bt value=${disp(cfg.boil_temp)}></label><br>
+ <label>HLT PWM cycle <input type=number min=1 max=30 step=0.5 id=s_pw_hlt value=${cfg.pwm.hlt}> s</label> <label>Boil PWM cycle <input type=number min=1 max=30 step=0.5 id=s_pw_boil value=${cfg.pwm.boil}> s</label>
+ <div class=mut>Cycle length for each heater. On-time per cycle = cycle x power %. Takes effect on Save &amp; apply.</div></fieldset>
+ <fieldset><legend>PID gains (Kp, Ki=1/Ti per s, Kd=Td s; auto-tune fills these)</legend>${['hlt','boil'].map(n=>`<div>${n} `+[0,1,2].map(i=>`<input type=number step=any id=s_g_${n}${i} value=${cfg.gains[n][i]}>`).join('')+'</div>').join('')}</fieldset>`;
+ $('sBody').innerHTML=h;renderSounds();dSet.showModal()}
+async function saveSettings(){const g=id=>$(id).value;
+ prefs.theme=g('s_theme');prefs.accent=g('s_acc');['hlt','mash','boil','chiller'].forEach(n=>prefs.names[n]=g('s_nm_'+n));
+ for(const k in prefs.show)prefs.show[k]=$('s_sh_'+k).checked?1:0;
+ const cols=[0,1,2,3].map(i=>$('s_tc_'+i).value).filter(Boolean);if(new Set(cols).size<cols.length){alert('Each Tilt color can only be used once.');return}
+ const unit=g('s_unit'),c=v=>unit=='F'?(v-32)*5/9:+v;
+ const n={unit,name:g('s_name')||'Brew House',sounds:cfg.sounds||{},probes:{},pins:{},active_low:{},max:{},gains:{},boil_temp:c(g('s_bt'))};
+ ['hlt','mash','boil'].forEach(x=>{n.probes[x]=g('s_pr_'+x);n.max[x]=c(g('s_mx_'+x))});n.probes.chiller=g('s_pr_chiller');
+ n.tilts={slots:[0,1,2,3].map(i=>({color:$('s_tc_'+i).value,name:$('s_tn_'+i).value.trim(),sg_offset:+$('s_to_'+i).value||0,temp_offset:+$('s_tt_'+i).value||0}))};
+ const fm=+g('s_fm'),fu=+g('s_fu');n.ferment={log_minutes:fm>=1?fm:15,upload_hours:fu>=0?fu:12};n.gdrive={remote:g('s_gd_remote').trim(),folder:g('s_gd_folder').trim()||'Brew Logs'};n.ntfy={server:g('s_ntfy_srv')||'https://ntfy.sh',topic:g('s_ntfy_topic').trim()};n.pwm={hlt:Math.max(1,Math.min(30,+g('s_pw_hlt')||2)),boil:Math.max(1,Math.min(30,+g('s_pw_boil')||5))};
+ ['hlt_heater','boil_heater','pump_water','pump_mash'].forEach(k=>{n.pins[k]=+g('s_pin_'+k);if(k.startsWith('pump'))n.active_low[k]=$('s_al_'+k).checked});
+ ['hlt','boil'].forEach(x=>n.gains[x]=[0,1,2].map(i=>+g('s_g_'+x+i)));
+ await api('config',n);cfg=await(await fetch('/api/config')).json();applyPrefs();buildControls();dSet.close()}
+
+(async()=>{cfg=await(await fetch('/api/config')).json();applyPrefs();buildControls();tick();setInterval(tick,1000)})();
+</script>

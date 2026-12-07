@@ -1,0 +1,151 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Brew Phone</title><link rel=manifest href=/manifest.webmanifest><meta name=theme-color content=#14161a>
+<style>
+:root{--bg:#14161a;--card:#1f232a;--fg:#eceff4;--mut:#8b93a1;--acc:#ff9f1c;--line:#3a404a}
+@media(prefers-color-scheme:light){:root{--bg:#f2f3f5;--card:#fff;--fg:#1b1f24;--mut:#667;--line:#ccd}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:max(8px,env(safe-area-inset-top)) 12px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header b{font-size:17px}#hs{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc);white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding:10px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.mut{color:var(--mut);font-size:14px}.l{font-size:11px;color:var(--mut);letter-spacing:.08em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cur{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.acc{color:var(--acc)}.cur.sm{font-size:22px}
+.bar{height:8px;background:#0003;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:#ff5a1f}
+.ctl{display:flex;gap:6px;margin:6px 0;align-items:center}.ctl input{flex:1;min-width:0}
+button,input{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 12px}
+input[type=range]{width:100%;padding:0;min-height:36px}button{cursor:pointer}
+button.pri{background:var(--acc);color:#000;border:0;font-weight:700}button.danger{border-color:#b00020;color:#ff6b7d}button.on{background:var(--acc);color:#000;border:0;font-weight:700}
+.grow{flex:1}.fault{background:#b00020;color:#fff;padding:8px 10px;border-radius:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.timer{font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.timer.dim{opacity:.45}
+.hop{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;margin:4px 0;background:#0002;min-height:44px}
+.due{animation:fl 1s infinite}@keyframes fl{50%{background:var(--acc);color:#000}}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mut);padding:6px 0}.st{display:flex;gap:8px;padding:4px 0;font-size:14px}
+a{color:var(--acc)}select{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+dialog{background:var(--card);color:var(--fg);border:0;border-radius:14px;width:92%;max-width:420px}dialog::backdrop{background:#000a}dialog label{display:block;margin:8px 0}dialog input{width:100%}footer{text-align:center;padding:8px 0 16px}
+</style>
+<header><b id=name>Brew House</b><span style="display:flex;gap:8px;align-items:center"><span id=hs></span><button id=fsb onclick=toggleFs() title="Fullscreen" style="min-height:36px;padding:0 10px">&#9974;</button></span></header>
+<main>
+<div id=alerts></div>
+<div class=card id=brew></div>
+<div id=v></div>
+<div class=card><div class=hd><b>Pumps</b><span class=mut>tap to toggle</span></div>
+ <div class=ctl><button class=grow id=pm_water onclick="pump('water')">Water pump</button><button class=grow id=pm_mash onclick="pump('mash')">Mash pump</button></div></div>
+<div class=card><div class=hd><b id=chn>Chiller</b></div><div class="cur sm" id=t_chiller></div></div>
+<dialog id=dFinish><h3>Brew day finished</h3><div class=mut>Record results to save the brew log.</div>
+<label>Volume into fermenter<div class=ctl><input type=number inputmode=decimal step=0.01 id=f_vol><select id=f_vu><option value=gal>gal<option value=L>L</select></div></label>
+<label>Starting gravity<input type=number inputmode=decimal step=0.001 id=f_og placeholder="1.050"></label>
+<label>Notes<input id=f_notes placeholder="optional"></label>
+<div class=ctl><button class="pri grow" onclick=finishBrew()>Finish &amp; save</button><button onclick="finishBrew(true)">Skip</button><button onclick=dFinish.close()>Later</button></div></dialog>
+<footer><label id=awl style="display:none"><input type=checkbox id=awake onchange="keepAwake(this.checked)"> Keep screen on</label><div class=mut><a href="/">Full dashboard</a> (recipe &amp; settings)</div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const api=(p,b)=>fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+let prefs={};try{prefs=JSON.parse(localStorage.prefs||'{}')}catch(e){}
+const names=Object.assign({boil:'Boil Kettle',mash:'Mash Tun',hlt:'HLT',chiller:'Chiller'},prefs.names||{});
+if(prefs.accent)document.documentElement.style.setProperty('--acc',prefs.accent);
+const FREQ={hop:880,error:220,step_end:660,temp_reached:760,brew_done:520};
+let cfg={unit:'F',sounds:{}},S=null,prev={},primed={};
+const F=()=>cfg.unit!='C',disp=c=>c==null?'--':(F()?c*9/5+32:c).toFixed(1),toC=v=>F()?(v-32)*5/9:+v,U=()=>F()?'°F':'°C';
+const mmss=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(s%60).padStart(2,'0')};
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---- alerts: sounds + vibration ---- */
+function beep(ev){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=FREQ[ev]||800;o.start();o.stop(a.currentTime+.4)}catch(e){}}
+function play(ev){navigator.vibrate&&navigator.vibrate(ev=='hop'||ev=='error'?[300,150,300]:200);const f=(cfg.sounds||{})[ev];if(f)new Audio('/sounds/'+encodeURIComponent(f)).play().catch(()=>beep(ev));else beep(ev)}
+function events(){const q=S.seq,p=prev,faults=Object.values(S.kettles).filter(k=>k.fault).length;let due=0;
+ if(faults>(p.faults||0))play('error');
+ if(q.running){due=(q.hops||[]).filter(h=>h.status=='due').length;
+  if(p.running){if(q.idx!==p.idx)play('step_end');else if(p.phase=='heating'&&(q.phase=='timing'||q.phase=='ready'))play('temp_reached')}
+  if(due>(p.due||0))play('hop')}else if(p.running&&q.finished)play('brew_done');
+ prev={running:q.running,idx:q.idx,phase:q.phase,faults,due}}
+
+/* ---- set point text ---- */
+function setpt(n){const k=S.kettles,x=k[n];
+ if(n=='mash')return k.hlt.mode=='herms'?disp(k.hlt.setpoint)+U():'--';
+ if(x.mode=='pid')return disp(x.setpoint)+U();
+ if(x.mode=='herms')return disp(x.hlt_sp??x.setpoint)+U();
+ if(x.mode=='manual')return x.output+'%';
+ if(x.mode=='autotune')return 'Tuning';
+ return '--'}
+function vt(n){const q=S.seq;if(!q.running)return '';const s=q.step,t=s.type;
+ if(t=='heat'&&n!='mash')return q.phase=='ready'?'At temp \u2713':'Heating\u2026';
+ if(t=='mash'&&n=='mash')return q.phase=='timing'?'Step timer '+mmss(q.remaining):'Ramping\u2026';
+ if(t=='boil'&&n=='boil')return q.phase=='timing'?'Boil timer '+mmss(q.remaining):'Heating to boil';
+ if(t=='whirlpool'&&n=='boil')return q.phase=='timing'?'Whirlpool '+mmss(q.remaining):'Reaching hold temp';
+ return ''}
+
+/* ---- vessel cards (built once) ---- */
+function build(){$('v').innerHTML=['boil','mash','hlt'].map(n=>`<div class=card>
+ <div class=hd><b>${esc(names[n])}</b><span class=mut id=m_${n}></span></div><div id=f_${n}></div>
+ <div class=row2><div><div class=l>CURRENT</div><div class=cur id=t_${n}></div></div><div><div class=l>SET POINT</div><div class="cur acc" id=s_${n}></div></div></div>
+ <div class=bar><i id=b_${n}></i></div><div class=mut id=vt_${n}></div>
+ <div class=ctl><button onclick="nudge('${n}',-1)">&minus;</button><input type=number inputmode=decimal step=0.5 id=sp_${n} placeholder="target ${U()}"><button onclick="nudge('${n}',1)">+</button><button class=pri onclick="hold('${n}')">${n=='mash'?'Hold mash':'Hold'}</button></div>
+ ${n=='boil'?`<div class=hd><span>Power</span><b id=pw_boil>0%</b></div><input type=range id=sl_boil min=0 max=100 step=5 value=0 oninput="pw_boil.textContent=this.value+'%'" onchange="boilPower(+this.value)">
+  <div class=ctl>${[0,25,50,75,100].map(v=>`<button class=grow onclick="boilPower(${v})">${v}</button>`).join('')}</div>`:''}
+ <div class=ctl>${n=='mash'?`<button class="danger grow" onclick="off('hlt')">Stop HERMS</button>`:`<button class="danger grow" onclick="off('${n}')">OFF</button><button class=grow onclick="tune('${n}')">Auto-tune</button>`}</div></div>`).join('');
+ $('chn').textContent=names.chiller}
+const val=n=>+$('sp_'+n).value;
+function nudge(n,d){const e=$('sp_'+n);e.value=((+e.value||0)+d*(F()?1:0.5)).toFixed(1)}
+function hold(n){const x=val(n);if(!x)return;const v=toC(x);
+ if(n=='mash'){api('hlt/mode',{mode:'herms',setpoint:v});api('pump/water',{on:true});api('pump/mash',{on:true})}else api(n+'/mode',{mode:'pid',setpoint:v})}
+function off(n){api(n+'/mode',{mode:'off'})}
+function tune(n){const x=val(n);if(!x){alert('Enter a target temperature first.');return}if(confirm('Auto-tune '+names[n]+' at '+x+U()+'? The heater will cycle full on/off for a while.'))api(n+'/mode',{mode:'autotune',setpoint:toC(x)})}
+function boilPower(v){$('sl_boil').value=v;$('pw_boil').textContent=v+'%';
+ if(S.seq.running&&S.seq.step.type=='boil')api('seq/power',{value:v});else api('boil/mode',{mode:'manual',manual:v})}
+function pump(n){api('pump/'+n,{on:!S.pumps[n]})}
+
+/* ---- brew day panel ---- */
+function drawBrew(){const q=S.seq,u=U();let h=`<div class=hd><b>Brew day</b><span>`+(q.running?`${q.step.type=='log'?'':`<button onclick="api('seq/skip')">Next &#9197;</button>`} <button class=danger onclick="if(confirm('Stop brew and turn everything off?'))api('seq/stop')">Stop</button>`:`<button class=pri onclick="if(confirm('Start brew schedule?'))api('seq/start')">&#9654; Start</button>`)+`</span></div>`;
+ let hs='';
+ if(!q.running){h+=`<div class=mut>${q.finished?'Brew day complete.':'Idle. Edit the recipe on the full dashboard.'}</div>`}
+ else{const s=q.step,t=disp(s.temp)+u,k=S.kettles;
+  const ph={heating:s.type=='heat'?'Heating water':s.type=='boil'?'Heating to boil':s.type=='whirlpool'?'Reaching hold '+t:'Ramping to '+t,timing:'Timer running',waiting:'Waiting for you',ready:'At temperature - holding'}[q.phase];
+  h+=`<div class=mut>Step ${q.idx+1}/${q.n} &middot; ${ph}</div><div style="font-size:20px;font-weight:600">${esc(s.label)}</div>`;
+  if(s.type=='heat'){const row=(l,n,tt)=>`<div>${l}: <b>${disp(k[n].pv)}</b> / ${disp(tt)}${u} ${k[n].pv!=null&&Math.abs(k[n].pv-tt)<=1?'&#10003;':''}</div>`;
+   h+=row('Strike water','boil',s.boil)+row('HLT','hlt',s.hlt)+`<div class=ctl><button class="grow ${q.phase=='ready'?'pri':''}" onclick="api('seq/skip')">${esc(s.btn)}</button></div>`;hs=q.phase=='ready'?'READY':'HEATING'}
+  else if(s.type=='log'){h+=`<div class=ctl><button class="grow pri" onclick=openFinish()>Enter brew results</button></div>`;hs='RESULTS'}
+  else if(s.type=='wait'){h+=`<div class=ctl><button class="grow pri" onclick="api('seq/skip')">${esc(s.btn)}</button></div>`;hs='WAITING'}
+  else{h+=`<div class="timer ${q.phase=='timing'?'':'dim'}">${mmss(q.remaining)}</div>`;hs=mmss(q.remaining)}
+  if(s.type=='whirlpool'&&s.temp)h+=`<div class=mut>Holding ${t}, mash pump running</div>`;
+  if(s.type=='boil'){h+=`<div class=mut>Boil power ${q.power}% (set on the Boil card)</div>`;
+   q.hops.forEach(x=>h+=`<div class="hop ${x.status=='due'?'due':''}"><span>&#127807; ${esc(x.name)} (${x.min} min)</span><span>${x.status=='done'?'&#10003; added':x.left==null?'waiting for boil':x.status=='due'?`ADD NOW <button onclick="api('seq/ack',{i:${x.i}})">Added</button>`:mmss(x.left)}</span></div>`)}
+  const left=(['mash','boil','whirlpool'].includes(s.type)?q.remaining:0)+q.steps.slice(q.idx+1).reduce((a,x)=>a+(x.min||0)*60,0);
+  h+=`<details><summary>All steps &middot; ${mmss(left)} timed left</summary>`+q.steps.map((x,i)=>`<div class=st style="opacity:${i<q.idx?.5:1};${i==q.idx?'color:var(--acc);font-weight:600':''}"><span>${i<q.idx?'&#10003;':i==q.idx?'&#9654;':'&#9675;'}</span><span>${esc(x.label)}</span><span class=mut style="margin-left:auto">${x.min?x.min+' min'+(x.temp?' @ '+disp(x.temp)+u:''):x.type=='heat'?disp(x.boil)+' / '+disp(x.hlt)+u:'on your signal'}</span></div>`).join('')+'</details>';
+  hs=esc(s.label)+' '+hs}
+ const open=$('brew').querySelector('details')?.open;
+ $('brew').innerHTML=h;if(open)$('brew').querySelector('details').open=true;
+ $('hs').textContent=hs}
+
+/* ---- update ---- */
+function update(){const k=S.kettles;
+ for(const n of['boil','mash','hlt']){const x=k[n];$('t_'+n).innerHTML=disp(x.pv)+'<small style="font-size:16px">'+U()+'</small>';$('s_'+n).textContent=setpt(n);
+  $('m_'+n).textContent=x.has_heater?`${x.mode} ${x.output}%`:'';$('b_'+n).style.width=(x.has_heater?x.output:0)+'%';$('vt_'+n).textContent=vt(n);
+  $('f_'+n).innerHTML=x.fault?`<div class=fault><span>FAULT: ${esc(x.fault)}</span><button onclick="api('clear')">Clear</button></div>`:x.note?`<div class=mut>${esc(x.note)}</div>`:'';
+  const e=$('sp_'+n);if(!primed[n]&&document.activeElement!=e){const sp=n=='mash'?(k.hlt.mode=='herms'?k.hlt.setpoint:0):(x.mode=='pid'?x.setpoint:0);if(sp){e.value=disp(sp);primed[n]=1}}}
+ if(k.boil.mode=='manual'&&document.activeElement!=$('sl_boil')){$('sl_boil').value=k.boil.output;$('pw_boil').textContent=k.boil.output+'%'}
+ $('t_chiller').innerHTML=disp(k.chiller&&k.chiller.pv)+(k.chiller&&k.chiller.pv!=null?U():'');
+ for(const n in S.pumps)$('pm_'+n).classList.toggle('on',S.pumps[n]);
+ $('alerts').innerHTML=S.sim?'<div class=mut style="text-align:center">(simulation)</div>':'';
+ drawBrew()}
+async function tick(){try{S=await(await fetch('/api/state')).json()}catch(e){$('hs').textContent='offline';return}update();events();checkFinish()}
+let finishShown=false;
+function openFinish(){$('f_vu').value=F()?'gal':'L';dFinish.showModal()}
+function checkFinish(){const q=S.seq;if(q.running&&q.step.type=='log'){if(!finishShown&&!document.querySelector('dialog[open]')){finishShown=true;openFinish()}}else finishShown=false}
+async function finishBrew(skip){await api('seq/finish',skip?{}:{volume:$('f_vol').value,vunit:$('f_vu').value,og:$('f_og').value,notes:$('f_notes').value});dFinish.close();$('f_vol').value=$('f_og').value=$('f_notes').value=''}
+
+/* ---- fullscreen (hides the address bar; works on plain http, needs a tap) ---- */
+function toggleFs(){const d=document,e=d.documentElement;try{
+ const r=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen).call(e,{navigationUI:'hide'});
+ r&&r.catch&&r.catch(()=>{})}catch(x){}}
+if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)||matchMedia('(display-mode: standalone)').matches)$('fsb').style.display='none';
+
+/* ---- keep screen on (needs a secure context, so it only appears where the browser allows it) ---- */
+let wl=null;async function keepAwake(on){try{if(on)wl=await navigator.wakeLock.request('screen');else{await wl?.release();wl=null}}catch(e){}}
+if('wakeLock' in navigator)$('awl').style.display='';
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('awake').checked)keepAwake(true)});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+(async()=>{try{cfg=await(await fetch('/api/config')).json();$('name').textContent='\u{1F37A} '+(cfg.name||'Brew House');document.title=cfg.name||'Brew House'}catch(e){}
+ build();tick();setInterval(tick,1000)})();
+</script>
